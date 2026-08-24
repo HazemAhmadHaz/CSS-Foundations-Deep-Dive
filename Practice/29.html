@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Implicit Columns with grid-auto-columns</title>
+  <style>
+    .container {
+      display: grid;
+      grid-template-areas: 
+      "header header header"
+      "sidebar main ads"
+      "footer footer footer"
+      ;
+      /* Two explicit rows at 80px each */
+      grid-template-rows: 80px 1fr 80px;
+      grid-template-columns: 200px 1fr 200px;
+      /* Flow items into columns first, then new columns */
+      min-height: 100vh;
+      /* Any new column beyond the first gets width 120px */
+      gap: 10px;
+      
+    }
+     .header {
+      grid-area: header;
+      background-color: #89375F;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+    }
+
+    .sidebar {
+      grid-area: sidebar;
+      background-color: #E8A0BF;
+      padding: 1rem;
+      color: #333;
+    }
+
+    .ads {
+      grid-area: ads;
+      background-color: #E8A0BF;
+      padding: 1rem;
+      color: #333;
+    }
+
+    .main {
+      grid-area: main;
+      background-color: #BA90C6;
+      padding: 1rem;
+      color: #fff;
+      /* No need for grid-row-start / grid-row-end when using areas */
+    }
+
+    .footer {
+      grid-area: footer;
+      background-color: #C0DBEA;
+      color: #333;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    @media (max-width: 600px) {
+      .container{
+        grid-template-areas: 
+        "header header"
+        "main main"
+        "sidebar sidebar"
+        "footer footer"
+        ;
+        grid-template-rows: 80px 1fr auto 80px;
+        grid-template-columns: 1fr;
+      }
+      .sidebar{
+        order: 2;
+      }
+    }
+    
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header">Header</header>
+    <aside  class="sidebar">
+      <h2>Sidebar</h2>
+      <ul>
+        <li>Navigation Link 1</li>
+        <li>Navigation Link 2</li>
+        <li>Navigation Link 3</li>
+      </ul>
+    </aside>
+    <main class="main">
+      <h1>Main Content</h1>
+      <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Nihil, vitae!</p>
+      <p>Resize the browser to see the responsive change in the grid areas.</p>
+    </main>
+    <section class="ads">ads</section>
+    <footer class="footer">Footer © 2025</footer>
+  </div>
+</body>
+</html>

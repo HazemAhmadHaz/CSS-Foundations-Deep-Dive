@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>CSS Selectors Advanced Practice Activity</title>
+  <style>
+    /* Basic Selectors */
+    
+    /* Element Selector: styles all <p> elements */
+    p {
+      color:blueviolet;               /* Default text color */
+      font-size: 16px;           /* Font size for paragraphs */
+      margin: 10px 0;            /* Vertical spacing */
+    }
+    
+    /* ID Selector: uniquely styles the header with id "main-header" */
+    #main-header {
+      color: darkblue;           /* Dark blue text */
+      text-align: center;        /* Centered text */
+      font-size: 2em;            /* Larger font size */
+      margin-bottom: 20px;       /* Bottom margin */
+    }
+    
+    /* Class Selector: styles elements with class "highlight" */
+    .highlight {
+      background-color: yellow;  /* Yellow background */
+      font-weight: bold;         /* Bold text */
+    }
+  </style>
+</head>
+<body>
+  
+  <!-- Element Selector Example -->
+  <p id="main-header" class="highlight" style="color: aqua;">This is a standard paragraph styled with the element selector.</p>
+  <p id="main-header" class="highlight";">This is a standard paragraph styled with the element selector.</p>
+  <p class="highlight";">This is a standard paragraph styled with the element selector.</p>
+  <p>This is a standard paragraph styled with the element selector.</p>
+  
+</body>
+</html>

@@ -1,0 +1,575 @@
+/*  ──────────────── Code Overview ────────────────
+🎯 Purpose
+    Build a responsive, printable CV with light/dark themes using CSS variables,
+    a small theme toggle (persisted in localStorage), and clean, accessible HTML.
+
+🏗️ Layout
+    • .wrapper caps page width → .card holds the entire resume
+    • .header = grid (avatar | title/contact | toggle)
+    • .grid = 2 columns (sidebar 320px | main). Stacks on small screens
+
+🧩 Theming Flow
+    • Light tokens live in :root
+    • Manual dark = html[data-theme="dark"] overrides tokens
+    • If user never toggles, @media (prefers-color-scheme: dark) applies
+
+♿ Accessibility
+    • Descriptive aria-labels
+    • Inline SVGs marked aria-hidden when decorative
+    • Button uses aria-pressed to reflect current state
+
+🖨️ Print
+    • Removes backgrounds/shadows
+    • Avoids breaking sections mid-item with break-inside: avoid
+─────────────────────────────────────────────────── */
+
+/* ── Theme Tokens (Light by default) ───────────────────────────── */
+:root {
+    /* Palette */
+    --bg:        #f7f7fb;   /* Page background */
+    --card:      #ffffff;   /* Card/surface background */
+    --text:      #1f2937;   /* Primary text */
+    --muted:     #556072;   /* Secondary text */
+    --accent:    #4f46e5;   /* Brand/link accent (indigo) */
+    --accent-2:  #22c55e;   /* Secondary accent (green) */
+    --line:      #e5e7eb;   /* Hairline borders */
+
+    /* Shape & depth */
+    --radius:    20px;                     /* Global corner rounding */
+    --shadow:    0 10px 30px rgba(0,0,0,.2); /* Soft elevation on light bg */
+ 
+    /* 0       → horizontal offset
+       10px    → vertical offset (shadow moves 10px down)
+       30px    → blur amount (makes the shadow soft)
+       rgba(0,0,0,.7) → black color with 70% opacity */
+
+    --element-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+    --hovered-element-shadow: 0 0 40px rgba(0, 0, 0, 0.5);
+
+    --space-4:   20px;
+    --space-5:   28px;
+    --space-6:   40px;
+
+    /* Layout cap */
+    --maxw:      800px;                   /* Readable line length */
+}
+
+/* ── Manual Dark Theme (html[data-theme="dark"]) ───────────────── */
+:root[data-theme="dark"] {
+    --bg:       #0b1220;
+    --card:     #0f172a;
+    --text:     #e5e7eb;
+    --muted:    #9ca3af;
+    --accent:   #8b93f9;
+    --accent-2: #34d399;
+    --line:     #1f2a44;
+    --shadow: 0 0 25px rgba(79, 70, 229, 0.15);  
+    --element-shadow: 0 0 20px rgba(79, 70, 229, 0.1);
+    --hovered-element-shadow: 0 0 40px rgba(79, 70, 229, 0.5);
+}
+
+/* ── System Dark (only if user hasn’t manually chosen) ─────────── */
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme]) {
+    --bg:       #0b1220;
+    --card:     #0f172a;
+    --text:     #e5e7eb;
+    --muted:    #9ca3af;
+    --accent:   #8b93f9;
+    --accent-2: #34d399;
+    --line:     #1f2a44;
+    --element-shadow: 0 0 20px rgba(79, 70, 229, 0.1);
+    --hovered-element-shadow: 0 0 40px rgba(79, 70, 229, 0.5);
+}
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* ── Base / Resets ─────────────────────────────────────────────── */
+
+/* Applies border-box to every element and its pseudo-elements, making their width and height include padding and borders. 
+In simple terms: if you set an element to width: 200px, it stays 200px wide even after adding padding and borders. */
+*, *::before, *::after { box-sizing: border-box; }
+
+/* Prevents mobile browsers from automatically changing the text size when the screen orientation or layout changes. */
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+    margin: 0;
+    font: 16px/1.6 system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    color: var(--text);
+
+    /* Soft background decoration + solid token color */
+    /* Sets the background to three layers: a large purple radial gradient positioned near the top-left,
+       a large green radial gradient positioned near the top-right, and var(--bg) as the base color.
+       The gradients fade from their color to transparent, creating soft, glowing spots in the background. */
+    background:
+    radial-gradient(1200px 600px at 0% 0%, rgba(229, 118, 70, 0.2), transparent 80%),
+    radial-gradient(900px 500px  at 120% 10%, rgba(34,197,94,.2), transparent 80%),
+    var(--bg);
+}
+
+/* max-width: 100%
+This prevents an image from becoming wider than its parent container.
+display: block
+By default, <img> is an inline element.
+Inline images can leave a small unwanted space underneath them because they behave similarly to text and align with the text baseline. */
+img { max-width: 100%; display: block; }
+
+/* text-decoration: none;
+Removes the default underline that browsers normally put under links. */
+a { color: var(--accent); text-decoration: none; }
+
+a:hover { text-decoration: underline; }
+
+.muted { color: var(--muted); }
+
+/* ── Utility: small pill tag ───────────────────────────────────── */
+.tag {
+    display: inline-block;
+    padding: 2px 10px;
+    border: 1px solid var(--line);
+    border-radius: 999px;                  /* pill shape */
+    font-size: 12px;
+}
+
+/* ── Shell & Card ──────────────────────────────────────────────── */
+.wrapper { max-width: var(--maxw); margin: 40px auto; padding: 0 var(--space-4); }
+
+.card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;                       /* clip rounded corners on children */
+    position: relative;
+    z-index: 0;
+}
+
+.card::before {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    z-index: -1;
+    border-radius: inherit;
+    background: linear-gradient(135deg, rgb(78, 70, 229), transparent 50%), rgba(95, 196, 142, 0.148);
+    background-size: 200% 200%;
+    filter: blur(8px);
+    opacity: 0.6;
+    animation: glow-shift 8s ease infinite;
+}
+
+@keyframes glow-shift {
+    0%   { background-position: 0% 50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* ── Header (avatar | title/contact | toggle) ──────────────────── */
+
+/* position: relative;
+This makes the element a reference point (anchor) for any child element that uses position: absolute.
+linear-gradient(135deg, rgba(79,70,229,.08), transparent 50%)
+Creates a straight-line gradient.
+135deg → controls the direction of the gradient. 135° means it runs diagonally.
+rgba(79,70,229,.08) → the starting color, which is #4f46e5 (indigo) with 8% opacity.
+transparent 50% → by the halfway point of the gradient, the indigo becomes completely transparent.
+So you get a very subtle diagonal indigo glow. */
+
+/* linear-gradient(135deg, rgba(79,70,229,.08), transparent 50%)
+Creates a straight-line gradient.
+135deg → controls the direction of the gradient. 135° means it runs diagonally.
+rgba(79,70,229,.08) → the starting color, which is #4f46e5 (indigo) with 8% opacity.
+transparent 50% → by the halfway point of the gradient, the indigo becomes completely transparent.
+So you get a very subtle diagonal indigo glow. */
+.header {
+    position: relative;                      /* anchor for absolute toggle */
+    display: grid;
+    grid-template-columns: 120px 1fr;        /* avatar | info */
+    gap: var(--space-4);
+    padding: var(--space-5);
+    align-items: center;
+    border-bottom: 1px solid var(--line);
+    z-index: 0;
+}
+
+/* Avatar (real image) */
+.avatar {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 1px solid rgba(79,70,229,.2);
+}
+
+.avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;                       /* fill circle neatly */
+    object-position: top;
+
+    /* overflow: hidden;
+    Your image's shadow is being created outside the image's boundaries, but .avatar is telling the browser:
+    "Anything that goes outside me should be hidden."
+    So the shadow gets clipped. */
+
+    /* box-shadow: var(--img-shadow); */
+}
+
+/* Title & subtitle */
+.title-block h1 { margin: 0; font-size: clamp(28px, 5vw, 40px); line-height: 1.2; }
+
+.title-block p  { margin: 6px 0 0; font-size: 18px;}
+
+/* Contact row */
+.contact {
+    display: flex; 
+    flex-wrap: wrap; /* This controls whether flex items are allowed to move onto multiple lines when there isn't enough space. */
+    gap: 12px 18px;
+    margin-top: var(--space-3);
+    font-size: 14px;
+}
+
+.contact a, .contact span { display: inline-flex; align-items: center; gap: 8px;}
+
+.icon { width: 18px; height: 18px; flex: none; }
+
+/* Theme toggle (wired via JS) */
+.theme-toggle {
+    position: absolute; top: 14px; right: 14px;
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--text);
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.theme-toggle:hover { box-shadow: none }
+
+.theme-toggle svg   { width: 25px; height: 18px; }
+
+/* ── Content Grid (Sidebar | Main) ─────────────────────────────── */
+.grid {
+    display: grid;
+    grid-template-columns: 320px 1fr;        /* sidebar | main */
+    gap: var(--space-5);
+    padding: var(--space-5);
+}
+
+/* Responsive stack */
+@media (max-width: 860px) {
+    .header { grid-template-columns: 1fr; text-align: center; }
+    .avatar { justify-self: center; }
+    .grid   { grid-template-columns: 1fr; }
+    .theme-toggle { position: static; justify-self: center; margin-bottom: 10px; }
+}
+
+/* ── Sidebar blocks ────────────────────────────────────────────── */
+.side .block {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: var(--space-4);
+    margin-bottom: var(--space-4);
+}
+.block h3 {
+    margin: 0 0 var(--space-3);
+    font-size: 16px;
+    letter-spacing: .3px;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+/* Skills: label + meter */
+.skill {
+    display: grid;
+
+    /* auto
+    auto means:
+    Make this column only as wide as its content requires.
+    So if your second column contains a bar with a fixed/natural width, the column will be just wide enough for that bar. */
+    grid-template-columns: 1fr auto;         /* label | bar */  
+    align-items: center;
+    gap: 14px;
+    margin: 12px 0;
+}
+.meter {
+    position: relative;
+    height: 8px;
+    background: #e5e7eb;
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+/* This selects a <span> only when it is a direct child of an element with the class .meter. */
+.meter > span {
+    display: block;
+    height: 100%;
+    width: 0;                                 /* start empty, fill in on scroll-in */
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    transition: width 1s ease;
+}
+
+/* Use the value stored in --v. If --v doesn't exist, use 60% instead. */
+.meter.in-view > span {
+    width: var(--v, 60%);                     /* set via inline style e.g. style="--v: 85%" */
+}
+
+/* Chips row */
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* Sections in main column */
+.section { margin-bottom: var(--space-5); }
+
+.section h2 {
+    display: inline-flex; align-items: center; gap: 10px;
+    margin: 0 0 var(--space-3);
+    font-size: 22px;
+    border-bottom: 2px solid var(--line);
+    padding-bottom: 10px;
+}
+
+/* Items (experience/projects/etc.) */
+.item { padding: 14px 0; border-bottom: 2px dashed var(--line); }
+
+.item:last-child { border-bottom: 0; }
+
+.item .top {
+    display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: baseline;
+}
+
+.item .role  { font-weight: 700; }
+
+.item .place { color: var(--muted); }
+
+/* Because .item .top is a flex container:
+Take all the available empty space on the left side of .when. */
+.item .when  { margin-left: auto; font-size: 14px; color: var(--muted); }
+
+@media (max-width: 640px) {
+    .item .when { margin-left: 0; width: 100%; }
+}
+
+ul.clean { margin: 10px 0 0 18px; }
+
+/* ── Print styles (clean PDF export) ───────────────────────────── */
+@media print {
+    body { background: #fff; }
+    .wrapper { margin: 0; }
+    .card { box-shadow: none; border: 0; }
+    .header, .grid { padding: 16px; }
+    a { color: #000; text-decoration: none; }
+    .section, .item, .block { break-inside: avoid; }  /* keep blocks from splitting pages */
+    .theme-toggle { display: none !important; }       /* hide UI-only control */
+    /* Optional: show URLs in print*/
+    a::after { content: " (" attr(href) ")"; font-size: 10px; color: #555; } 
+}
+
+/* Box/image shadow */
+.card,
+.avatar,
+.side .block {
+    box-shadow: var(--element-shadow);
+}
+
+/* Give inline text spans their own box so transform works */
+h1 span,
+h2 span,
+h3 span,
+.contact > a > span,
+.contact > span > span,
+.role span,
+.place span,
+.when span {
+    display: inline-block;
+}
+
+/* Elements with box hover animation (scale + box-shadow) */
+.avatar,
+.theme-toggle,
+.meter,
+.side .block,
+.tag,
+.contact .icon {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.avatar:hover,
+.theme-toggle:hover,
+.meter:hover,
+.side .block:hover,
+.tag:hover,
+.contact > a:hover .icon,
+.contact > span:hover .icon {
+    transform: scale(1.03);
+    box-shadow: var(--hovered-element-shadow);
+}
+
+/* Elements with text hover animation (scale + text-shadow) */
+h1 span,
+h2 span,
+h3 span,
+.contact > a > span,
+.contact > span > span,
+.role span,
+.place span,
+.when span {
+    transition: transform 0.3s ease, text-shadow 0.3s ease;
+}
+
+h1 span:hover,
+h2 span:hover,
+h3 span:hover,
+.contact > a:hover > span,
+.contact > span:hover > span,
+.role span:hover,
+.place span:hover,
+.when span:hover {
+    transform: scale(1.1);
+    text-shadow: var(--hovered-element-shadow);
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+}
+
+@keyframes reveal {
+    from { clip-path: circle(0% at var(--x) var(--y)); }
+    to   { clip-path: circle(150% at var(--x) var(--y)); }
+}
+
+::view-transition-new(root) {
+    animation: reveal 0.6s ease-in-out;
+}
+
+.section,
+.block {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.section.in-view,
+.block.in-view {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.clean li {
+    opacity: 0;
+    transform: translateX(-12px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.clean.in-view li {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.clean.in-view li:nth-child(1) { transition-delay: 0.05s; }
+.clean.in-view li:nth-child(2) { transition-delay: 0.15s; }
+.clean.in-view li:nth-child(3) { transition-delay: 0.25s; }
+.clean.in-view li:nth-child(4) { transition-delay: 0.35s; }
+.clean.in-view li:nth-child(5) { transition-delay: 0.45s; }
+
+.section {
+    perspective: 800px;
+}
+
+.item {
+    transition: transform 0.15s ease, box-shadow 0.3s ease;
+    will-change: transform;
+}
+
+/* css
+* {
+    cursor: none;
+}
+.cursor-dot,
+.cursor-ring {
+    position: fixed;
+    top: 0;
+    left: 0;
+    border-radius: 50%; */
+
+    /* without this, these two shapes would physically block clicks on whatever is underneath them,
+       since they're always sitting on top of everything (z-index: 9999).
+       This makes them purely visual — clicks pass through to the real content. */
+    
+    /* pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+} */
+
+/* .cursor-dot {
+    width: 8px;
+    height: 8px;
+    background: var(--accent);
+}
+
+.cursor-ring {
+    width: 32px;
+    height: 32px;
+    border: 2px solid var(--accent);
+    opacity: 0.5;
+    transition: width 0.2s ease, height 0.2s ease, opacity 0.2s ease;
+} */
+
+/* Grow the ring on hover over interactive elements */
+/* .cursor-ring.hovering {
+    width: 48px;
+    height: 48px;
+    opacity: 0.8;
+} */
+
+* {
+    cursor: none;
+}
+.theme-toggle,
+.theme-toggle * {
+    cursor: none;
+}
+.goo-cursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    pointer-events: none;
+    z-index: 2147483647;
+    filter: url(#goo);
+}
+
+.blob {
+    position: absolute;
+    top: 0;
+    left: 0;
+    border-radius: 50%;
+    background: var(--accent);
+    transform: translate(-50%, -50%);
+}
+
+.blob-1 { width: 20px; height: 20px; opacity: 0.9; background: var(--accent); }
+.blob-2 { width: 14px; height: 14px; opacity: 0.7; background: linear-gradient(135deg, var(--accent), var(--accent-2)); }
+.blob-3 { width: 10px; height: 10px; opacity: 0.5; background: var(--accent-2); }
+
+.goo-cursor.hovering .blob-1 { width: 34px; height: 34px; }
+.goo-cursor.hovering .blob-2 { width: 24px; height: 24px; }
+.goo-cursor.hovering .blob-3 { width: 16px; height: 16px; }
+
+.blob {
+    transition: width 0.25s ease, height 0.25s ease;
+}

@@ -1,0 +1,606 @@
+    /* ================================================================
+       🎨 THEME TOKENS (design variables)
+       - Centralized “tokens” for colors, spacing, radii, shadows, etc.
+       - Components reference these so the whole theme is easy to tweak.
+    ================================================================ */
+    :root {
+      /* Color system */
+      --bg: #f6f8fb;           /* page background */
+      --ink: #0f172a;          /* main text color */
+      --muted: #64748b;        /* secondary text */
+      --card: #ffffff;         /* card background */
+      --line: #e5e7f0;         /* hairline borders */
+      --accentA: #7c3aed;      /* violet accent */
+      --accentB: #14b8a6;      /* teal accent */
+
+      /* Shape & elevation */
+      --radius: 18px;          /* large rounded corners */
+      --shadow: 0 12px 28px rgba(2,6,23,.08); /* soft card shadow */
+
+      /* Spacing scale */
+      --space-1: 6px; --space-2: 10px; --space-3: 14px;
+      --space-4: 20px; --space-5: 28px; --space-6: 40px;
+
+      /* Layout */
+      --maxw: 1100px;          /* readable line length */
+    }
+
+    /* 🌓 Auto dark mode (JS-free): swap tokens if user prefers dark */
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg:   #0b1220;
+        --ink:  #e5e7eb;
+        --muted:#9aa3b2;
+        --card: #0f172a;
+        --line: #1f2a44;
+        --shadow: none;        /* reduce glow on dark surfaces */
+      }
+    }
+
+    /* ================================================================
+       🧱 BASE / RESET
+    ================================================================ */
+    *,*::before,*::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }             /* smooth anchor jumps */
+    body {
+      margin: 0;
+      font: 16px/1.6 system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+    }
+    img { max-width: 100%; display: block; }     /* responsive images */
+    a {                                           /* brandy link tone */
+      color: color-mix(in srgb, var(--accentA) 70%, var(--accentB) 30%);
+      text-decoration: none;
+    }
+    a:hover { text-decoration: underline; }
+
+    /* small helpers */
+    .muted { color: var(--muted); }
+    .clean { margin: 10px 0 0 18px; }            /* neat list spacing */
+
+    /* ================================================================
+       🔷 HERO BAR (persistent header; not part of snapping area)
+    ================================================================ */
+    .hero {
+      position: relative;
+      /* soft diagonal tint + card surface */
+      background:
+        linear-gradient(
+          135deg,
+          color-mix(in srgb, var(--accentA) 12%, #0000),
+          color-mix(in srgb, var(--accentB) 12%, #0000)
+        ),
+        color-mix(in srgb, var(--card) 75%, transparent);
+
+      border-bottom: 1px solid var(--line);
+      max-width: var(--maxw); margin: 0 auto; padding: var(--space-6) var(--space-4);
+      border-radius: var(--radius); box-shadow: var(--shadow);
+      padding: var(--space-5); 
+    }
+    .hero-inner {
+      max-width: var(--maxw);
+      margin: 0 auto;
+      padding: var(--space-5) var(--space-4);
+      display: grid;
+      grid-template-columns: 120px 1fr;          /* avatar | title */
+      gap: var(--space-4);
+      align-items: center;
+    }
+    @media (max-width: 720px) {
+      .hero-inner { grid-template-columns: 1fr; text-align: center; }
+    }
+
+    .avatar {
+      width: 120px; height: 120px;
+      border-radius: 50%; overflow: hidden; position: relative;
+      box-shadow: 0 10px 30px rgba(0,0,0,.12);   /* subtle lift */
+    }
+    /* 🧵 Fancy circular ring:
+       - Create a conic color band around the image
+       - Punch a hole with a radial mask so the center remains transparent */
+    .avatar::after {
+      content: "";
+      position: absolute; inset: -4px;           /* extend a bit outside */
+      border-radius: inherit;
+      background: conic-gradient(from 180deg, var(--accentA), var(--accentB), var(--accentA));
+      -webkit-mask: radial-gradient(circle at center, transparent 58px, #000 59px);
+              mask: radial-gradient(circle at center, transparent 58px, #000 59px);
+    }
+    .avatar img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%;  object-position: top;}
+
+    .title h1 { margin: 0; font-size: clamp(30px, 6vw, 44px); line-height: 1.1; }
+    .title p  { margin: 6px 0 0; font-size: 18px; }
+
+    /* Mobile inline section nav (pills) */
+    .hero-nav { margin-top: 10px; display: none; gap: 14px; }
+    @media (max-width: 1200px) {
+      .hero-nav { display: flex; justify-content: center; flex-wrap: wrap; }
+    }
+    .pill {
+      display: inline-block; padding: 6px 12px;
+      border: 1px solid var(--line); border-radius: 999px; background: var(--card);
+    }
+
+    /* ================================================================
+       🧭 SIDE DOT NAV (large screens)
+       - Absolute page-level nav that highlights the current section.
+       - Highlighting uses :target on the section + attribute match.
+    ================================================================ */
+    .dotnav {
+      position: fixed; left: 20px; top: 50%;
+      transform: translateY(-50%);
+      display: grid; gap: 10px;
+    }
+    @media (max-width: 1200px) { .dotnav { display: none; } }
+
+    .dotnav a {
+      width: 12px; height: 12px; border-radius: 50%;
+      background: color-mix(in srgb, var(--muted) 50%, #0000);
+      border: 1px solid var(--line);
+      display: block;
+    }
+    /* ⭐ Mark the active dot when its section is the URL target.
+       Note: .dotnav is placed AFTER the sections so general-sibling (~) works. */
+    #about:target      ~ .dotnav a[href="#about"], /* Find .dotnav that comes after #about and then find the <a> inside it whose href="#about". */
+    #skills:target     ~ .dotnav a[href="#skills"],
+    #experience:target ~ .dotnav a[href="#experience"],
+    #projects:target   ~ .dotnav a[href="#projects"],
+    #education:target  ~ .dotnav a[href="#education"] {
+      background: linear-gradient(90deg, var(--accentA), var(--accentB));
+      outline: 2px solid color-mix(in srgb, var(--accentA) 40%, var(--accentB) 60%);
+      outline-offset: 2px;
+    }
+
+    /* ================================================================
+       📜 SCROLL-SNAP LAYOUT
+       - The main container is a vertical scroller with “page-like” snaps.
+       - Each section aligns to the start edge on scroll.
+    ================================================================ */
+    .snap {
+
+      /* This enables scroll snapping vertically.
+      y → snapping happens vertically.
+      proximity → the browser gently tries to snap when you're close to a snap point.
+      It doesn't force every scroll to jump exactly to the next section.
+      That's why it's called proximity. */
+
+      /* scroll-snap-type: y proximity;             try to snap vertically near edges */
+
+      /* Makes .snap scroll vertically inside itself.
+      So instead of the entire page scrolling, the element with .snap gets its own scrollbar when its content is too tall. */
+      
+      /* overflow-y: auto;                          independent scrolling area */
+      
+      /* max-height: calc(100svh - 170px);          viewport minus the hero height */
+      
+      /* soft background accents behind sections */
+      background:
+        radial-gradient(900px 400px at 110% -50%, color-mix(in srgb, var(--accentA) 8%, #0000), transparent),
+        radial-gradient(800px 400px at -10% 120%, color-mix(in srgb, var(--accentB) 8%, #0000), transparent);
+    }
+
+    /* This tells each section:
+    "When snapping happens, align my top edge with the top of .snap." */
+    .snap section { scroll-snap-align: start; }  /* snap each section to top */
+
+    /* Section container + card shell */
+    .section { max-width: var(--maxw); margin: 0 auto; padding: var(--space-6) var(--space-4); }
+    .card {
+        background: color-mix(
+            in srgb,
+            var(--card) 78%,
+            transparent
+        );
+        border-radius: var(--radius); box-shadow: var(--shadow);
+        padding: var(--space-5); 
+    }
+    .section h2   { margin: 0 0 12px; font-size: clamp(22px, 3.5vw, 30px); }
+    .section .lead{ font-size: 18px; color: var(--muted); margin: 6px 0 0; }
+
+    /* ================================================================
+       🍩 DONUT SKILL METERS — Pure CSS
+       - Set the value with inline style="--val: 80"
+       - conic-gradient fills a slice proportional to --val%
+    ================================================================ */
+    .skills {
+      display: grid; grid-template-columns: repeat(4, 1fr); justify-items: center;
+      gap: var(--space-4); 
+    }
+    
+
+    @media (max-width: 900px) { .skills { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 520px) { .skills { grid-template-columns: 1fr; } }
+
+/* ================================================================
+   ✦ MODERN SKILL METERS
+================================================================ */
+
+.donut {
+    --size: 120px;
+    --val: 75;
+    --progress: 0;
+
+    width: var(--size);
+    height: var(--size);
+
+    position: relative;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 50%;
+
+    background: conic-gradient(
+        from -90deg,
+        var(--line) 0deg,
+        var(--line) 360deg
+    );
+
+    box-shadow:
+        inset 4px 4px 8px rgba(255,255,255,.2),
+        inset -6px -8px 14px rgba(0,0,0,.15),
+        0 8px 18px rgba(0,0,0,.12),
+        0 0 0 rgba(124,58,237,0); /* glow base, animated below */
+
+    transform-style: preserve-3d;
+    transition: transform .3s ease, box-shadow .3s ease;
+    animation: donutGlow 3s ease-in-out infinite;
+}
+
+/* Tilt in 3D on hover — makes it feel like a real object */
+.donut:hover {
+    transform: perspective(600px) rotateX(12deg) rotateY(-12deg) scale(1.06);
+    box-shadow:
+        inset 4px 4px 8px rgba(255,255,255,.25),
+        inset -6px -8px 14px rgba(0,0,0,.2),
+        0 18px 30px rgba(0,0,0,.25),
+        0 0 24px color-mix(in srgb, var(--accentA) 45%, transparent);
+}
+
+/* PROGRESS RING — richer multi-stop gradient instead of flat color */
+.donut::before {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    border-radius: 50%;
+
+    background: conic-gradient(
+        from -90deg,
+        var(--accentB) 0deg,
+        var(--accentA) calc(var(--progress) * 1.8deg),
+        color-mix(in srgb, var(--accentA) 70%, #fff 30%) calc(var(--progress) * 3.6deg),
+        transparent calc(var(--progress) * 3.6deg),
+        transparent 360deg
+    );
+
+    -webkit-mask: radial-gradient(circle, transparent 58%, black 59%);
+    mask: radial-gradient(circle, transparent 58%, black 59%);
+
+    animation: donutFill 1.5s ease-out forwards;
+}
+
+/* GLOSSY SHINE SWEEP — a moving highlight like light on glass */
+.donut > .shine {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 4;
+
+    background: conic-gradient(
+        from 0deg,
+        transparent 0deg,
+        rgba(255,255,255,.35) 8deg,
+        transparent 20deg,
+        transparent 360deg
+    );
+
+    -webkit-mask: radial-gradient(circle, transparent 58%, black 59%);
+    mask: radial-gradient(circle, transparent 58%, black 59%);
+
+    animation: shineSweep 4s linear infinite;
+}
+
+/* 3D LIGHT (kept, slightly boosted) */
+.donut::after {
+    content: "";
+
+    position: absolute;
+    inset: 8px;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(circle at 30% 25%, rgba(255,255,255,.28), transparent 35%),
+        radial-gradient(circle at 70% 75%, rgba(0,0,0,.18), transparent 55%);
+
+    pointer-events: none;
+}
+
+.donut > span {
+    position: relative;
+    z-index: 5;
+
+    font-weight: 800;
+    font-size: 1.1rem;
+    background: linear-gradient(135deg, var(--accentA), var(--accentB));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+@keyframes donutFill {
+    from { --progress: 0; }
+    to   { --progress: var(--val); }
+}
+
+@keyframes shineSweep {
+    0%   { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+@keyframes donutGlow {
+    0%, 100% { box-shadow:
+        inset 4px 4px 8px rgba(255,255,255,.2),
+        inset -6px -8px 14px rgba(0,0,0,.15),
+        0 8px 18px rgba(0,0,0,.12),
+        0 0 10px color-mix(in srgb, var(--accentA) 20%, transparent);
+    }
+    50% { box-shadow:
+        inset 4px 4px 8px rgba(255,255,255,.2),
+        inset -6px -8px 14px rgba(0,0,0,.15),
+        0 8px 18px rgba(0,0,0,.12),
+        0 0 22px color-mix(in srgb, var(--accentA) 40%, transparent);
+    }
+}
+    /* ================================================================
+       🧰 DETAILS/SUMMARY ACCORDIONS — Native & accessible
+    ================================================================ */
+    details {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+    }
+    details + details { margin-top: 12px; }
+    summary { cursor: pointer; list-style: none; font-weight: 700; }
+    summary::-webkit-details-marker { display: none; } /* hide default marker */
+    details[open] {
+      /* visible focus ring when expanded */
+      outline: 2px solid color-mix(in srgb, var(--accentA) 30%, var(--accentB) 70%);
+      outline-offset: 2px;
+    }
+    .when {
+      color: var(--muted); font-size: 14px; margin-left: 8px; font-weight: 500;
+    }
+
+    /* ================================================================
+       🧊 PROJECT CARDS — Glass blur + hover lift
+    ================================================================ */
+    .projects {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-4);
+    }
+    @media (max-width: 1000px) { .projects { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 620px)  { .projects { grid-template-columns: 1fr; } }
+
+    .proj {
+        position: relative;
+        padding: 18px;
+        border-radius: 16px;
+        border: 1px solid var(--line);
+
+        background: linear-gradient(
+            to bottom right,
+            color-mix(in srgb, var(--card) 85%, #fff0),
+            color-mix(in srgb, var(--card) 92%, #fff0)
+        );
+
+        backdrop-filter: saturate(1.1) blur(6px);
+        box-shadow: var(--shadow);
+
+        transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .proj:hover { transform: translateY(-4px); box-shadow: 0 16px 30px rgba(2,6,23,.12); }
+    .proj h3 { margin: 0 0 6px; font-size: 16px; text-transform: uppercase; letter-spacing: .3px; color: var(--muted); }
+
+    /* ================================================================
+       ♿ REDUCED MOTION — Respect user preference
+    ================================================================ */
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }            /* remove smooth scroll */
+      .proj, .donut { transition: none; }        /* disable animations */
+    }
+
+    /* ================================================================
+       🖨️ PRINT — Clean PDF export
+    ================================================================ */
+    @media print {
+      .dotnav { display: none; }                 /* hide floating nav */
+      .snap { overflow: visible; max-height: none; } /* print all sections */
+      .proj:hover { transform: none; box-shadow: none; }
+      a { color: #000; text-decoration: none; }
+      .card { box-shadow: none; }
+    }
+
+
+
+/* ================================================================
+   ✨ Cursor Light
+================================================================ */
+
+body::before {
+
+    content: "";
+
+    position: fixed;
+
+    width: 500px;
+    height: 500px;
+
+    /*  This determines the horizontal position of the glow.
+        If the variable doesn't exist, it uses:
+        50%
+        as the fallback. */
+
+    left: var(--page-glow-x, 50%); /* gets its position from JavaScript mouse coordinates. */
+    top: var(--page-glow-y, 50%);
+
+    /*  The mouse is at the top-left corner of the glow.
+        That's because left and top position the top-left corner of the element.
+        translate(-50%, -50%) moves the glow:
+        - -50% horizontally → left by half its own width
+        - -50% vertically → up by half its own height */
+        
+    transform: translate(-50%, -50%);
+
+    pointer-events: none; /* the glow doesn't block clicks. */
+
+    z-index: 0; 
+
+    background: radial-gradient(
+        circle,
+        color-mix(
+            in srgb,
+            var(--accentA) 9%,
+            transparent
+        ),
+        transparent 65%
+    );
+
+    opacity: 0;
+
+    transition: opacity .5s ease;
+}
+
+/* JavaScript adds this class after the mouse moves, making the glow appear. */
+body.mouse-active::before {
+    opacity: 1;
+}
+
+
+
+/* ================================================================
+   🪢 GLOWING CURSOR ROPE
+================================================================ */
+
+#cursorRope {
+
+    position: fixed;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    pointer-events: none;
+
+    z-index: 9999;
+}
+
+
+/* ================================================================
+   🧲 MAGNETIC ITEMS
+================================================================ */
+
+.avatar,
+.card,
+.proj,
+details {
+
+    transition:
+        transform .25s ease,
+        box-shadow .25s ease;
+}
+
+
+/* Keep the original project hover effect */
+
+.proj:hover {
+
+    box-shadow:
+        0 16px 30px rgba(2,6,23,.12);
+}
+
+
+/* ================================================================
+   👁️ SCROLL REVEAL
+================================================================ */
+
+.hero,
+.section,
+.card,
+details,
+.proj {
+
+    opacity: 0;
+
+    transform:
+        translateY(25px);
+
+    transition:
+        opacity .7s ease,
+        transform .7s ease;
+}
+
+
+.hero.in-view,
+.section.in-view,
+.card.in-view,
+details.in-view,
+.proj.in-view {
+
+    opacity: 1;
+
+    transform:
+        translateY(0);
+}
+
+
+/* ================================================================
+   ♿ REDUCED MOTION
+================================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .bg-object,
+
+    body::before {
+
+        display: none;
+    }
+
+    #cursorRope {
+
+        display: none;
+    }
+
+    .hero,
+    .section,
+    .card,
+    details,
+    .proj {
+
+        opacity: 1;
+
+        transform: none;
+
+        transition: none;
+    }
+}
+
+#particleNetwork {
+    position: fixed;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    pointer-events: none;
+
+    z-index: 0;
+}

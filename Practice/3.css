@@ -1,0 +1,41 @@
+body
+{
+    color: black;
+    margin: 1cm;
+    align-items: center;
+}
+
+h1
+{
+    color: aqua;
+    font-size: large;
+}
+
+p
+{   
+    color: beige;
+    align-items: end;
+}
+
+table
+{
+    width: 60%; /* table width is 60% of its container */
+    border-collapse: collapse; /* merge table borders */
+    margin: 20px auto; /* Centers the table horizontally */
+}
+
+table,th,td
+{
+    border: 1px solid blue; /* blue border for table, th, and td */
+}
+
+th
+{
+    color: yellow;
+    font-size: small;
+}
+
+td
+{
+    color: brown;
+}

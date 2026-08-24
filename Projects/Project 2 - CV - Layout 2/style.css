@@ -1,0 +1,1736 @@
+/* ================================================================
+   🎨 THEME TOKENS
+================================================================ */
+
+:root {
+
+
+    --bg: #0b1220;
+    --sidebar: #075e5e;
+    --sidebar-ink: #c9f3f5;
+    --card: #0f172a;
+    --ink: #e5e7eb;
+    --muted: #9aa3b2;
+    --accent: #fb923c;
+    --line: #1f2a44;
+
+    --radius: 18px;
+    --ring: none;
+
+    --space-1: 6px;
+    --space-2: 10px;
+    --space-3: 14px;
+    --space-4: 20px;
+    --space-5: 28px;
+    --space-6: 40px;
+
+    --sidebar-w: 320px;
+    --maxw: 1200px;
+}
+
+
+/* ================================================================
+   🌗 DARK THEME
+================================================================ */
+
+:root:has(#themeSwitch:checked) {
+        --bg: #f6f8fb;
+    --sidebar: #0ea5a5;
+    --sidebar-ink: #ecfeff;
+    --card: #ffffff;
+    --ink: #0f172a;
+    --muted: #6b7280;
+    --accent: #f97316;
+    --line: #e5e7eb;
+    --ring: 0 10px 25px rgba(2, 6, 23, .08);
+
+}
+
+
+/* ================================================================
+   🌓 SYSTEM DARK MODE
+================================================================ */
+
+@media (prefers-color-scheme: dark) {
+
+    :root:not(:has(#themeSwitch)) {
+        --bg: #0b1220;
+        --sidebar: #075e5e;
+        --sidebar-ink: #c9f3f5;
+        --card: #0f172a;
+        --ink: #e5e7eb;
+        --muted: #9aa3b2;
+        --accent: #fb923c;
+        --line: #1f2a44;
+        --ring: none;
+    }
+}
+
+
+/* ================================================================
+   🧱 BASE
+================================================================ */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    
+    margin: 0;
+
+    font: 16px/1.6
+        system-ui,
+        -apple-system,
+        Segoe UI,
+        Roboto,
+        Arial,
+        sans-serif;
+
+    color: var(--ink);
+
+    /* Page gradient */
+    background:
+        radial-gradient(
+            1200px 600px at 0% 0%,
+            rgba(229, 118, 70, .20),
+            transparent 80%
+        ),
+        radial-gradient(
+            900px 500px at 120% 10%,
+            rgba(34, 197, 94, .20),
+            transparent 80%
+        ),
+        var(--bg);
+
+    background-size:
+        140% 140%,
+        130% 130%,
+        auto;
+
+    animation:
+        backgroundMove 12s ease-in-out infinite alternate;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+a {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+
+/* ================================================================
+   BACKGROUND SHAPES
+================================================================ */
+
+.background-shapes {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+
+/* ================================================================
+   DOTS
+================================================================ */
+
+.dots {
+    position: absolute;
+    inset: 0;
+
+    display: grid;
+
+    grid-template-columns: repeat(10, 1fr);
+    grid-template-rows: repeat(6, 1fr);
+
+    align-items: center;
+    justify-items: center;
+}
+
+.dots span {
+    width: 3px;
+    height: 3px;
+
+    border-radius: 50%;
+
+    background: var(--accent);
+
+    opacity: .7;
+
+    box-shadow:
+        0 0 6px var(--accent),
+        0 0 15px var(--accent);
+
+    animation: dotFloat 8s ease-in-out infinite alternate;
+}
+
+
+/* Different movement */
+
+.dots span:nth-child(2n) {
+    animation-delay: -2s;
+}
+
+.dots span:nth-child(3n) {
+    animation-delay: -4s;
+}
+
+.dots span:nth-child(4n) {
+    animation-delay: -6s;
+}
+
+.dots span:nth-child(5n) {
+    animation-delay: -1s;
+}
+
+
+@keyframes dotFloat {
+
+    0% {
+        transform: translate(0, 0);
+    }
+
+    50% {
+        transform: translate(25px, -20px);
+    }
+
+    100% {
+        transform: translate(-20px, 25px);
+    }
+}
+
+
+/* ================================================================
+   CIRCLES
+================================================================ */
+
+.circles {
+    position: absolute;
+    inset: 0;
+
+    pointer-events: none;
+}
+
+.circles span {
+    position: absolute;
+
+    width: 90px;
+    height: 90px;
+
+    border-radius: 50%;
+
+    background: color-mix(
+        in srgb,
+        var(--accent) 12%,
+        transparent
+    );
+
+    border: 2px solid var(--accent);
+
+    opacity: .45;
+
+    box-shadow:
+        0 0 10px var(--accent),
+        0 0 30px color-mix(
+            in srgb,
+            var(--accent) 60%,
+            transparent
+        );
+
+    animation: circleFloat 14s ease-in-out infinite alternate;
+}
+
+
+/* Position each circle */
+
+.circles span:nth-child(1) {
+    left: 8%;
+    top: 15%;
+}
+
+.circles span:nth-child(2) {
+    left: 65%;
+    top: 10%;
+    width: 130px;
+    height: 130px;
+    animation-delay: -4s;
+}
+
+.circles span:nth-child(3) {
+    left: 75%;
+    top: 65%;
+    width: 70px;
+    height: 70px;
+    animation-delay: -8s;
+}
+
+.circles span:nth-child(4) {
+    left: 25%;
+    top: 75%;
+    width: 110px;
+    height: 110px;
+    animation-delay: -11s;
+}
+
+
+@keyframes circleFloat {
+
+    0% {
+        transform: translate(0, 0) rotate(0deg);
+    }
+
+    50% {
+        transform: translate(50px, -40px) rotate(90deg);
+    }
+
+    100% {
+        transform: translate(-40px, 50px) rotate(180deg);
+    }
+}
+
+
+/* ================================================================
+   SQUARES
+================================================================ */
+
+.squares {
+    position: absolute;
+    inset: 0;
+
+    pointer-events: none;
+}
+
+.squares span {
+    position: absolute;
+
+    width: 80px;
+    height: 80px;
+
+    border-radius: 14px;
+
+    background: color-mix(
+        in srgb,
+        var(--accent) 10%,
+        transparent
+    );
+
+    border: 2px solid var(--accent);
+
+    opacity: .4;
+
+    box-shadow:
+        0 0 12px var(--accent),
+        0 0 35px color-mix(
+            in srgb,
+            var(--accent) 50%,
+            transparent
+        );
+
+    animation: squareFloat 16s ease-in-out infinite alternate;
+}
+
+
+.squares span:nth-child(1) {
+    left: 35%;
+    top: 12%;
+}
+
+.squares span:nth-child(2) {
+    left: 10%;
+    top: 65%;
+    width: 55px;
+    height: 55px;
+    animation-delay: -5s;
+}
+
+.squares span:nth-child(3) {
+    left: 82%;
+    top: 35%;
+    width: 100px;
+    height: 100px;
+    animation-delay: -10s;
+}
+
+
+@keyframes squareFloat {
+
+    0% {
+        transform: translate(0, 0) rotate(0deg);
+    }
+
+    50% {
+        transform: translate(-60px, 40px) rotate(90deg);
+    }
+
+    100% {
+        transform: translate(40px, -50px) rotate(180deg);
+    }
+}
+
+
+/* ================================================================
+   LINES
+================================================================ */
+
+.lines {
+    position: absolute;
+    inset: 0;
+
+    pointer-events: none;
+}
+
+.lines span {
+    position: absolute;
+
+    width: 140px;
+    height: 2px;
+
+    background: var(--accent);
+
+    opacity: .45;
+
+    box-shadow:
+        0 0 8px var(--accent),
+        0 0 20px var(--accent);
+
+    animation: lineFloat 12s ease-in-out infinite alternate;
+}
+
+
+.lines span:nth-child(1) {
+    left: 20%;
+    top: 20%;
+    transform: rotate(35deg);
+}
+
+.lines span:nth-child(2) {
+    left: 60%;
+    top: 45%;
+    width: 180px;
+    animation-delay: -4s;
+    transform: rotate(-25deg);
+}
+
+.lines span:nth-child(3) {
+    left: 40%;
+    top: 80%;
+    width: 100px;
+    animation-delay: -8s;
+    transform: rotate(55deg);
+}
+
+
+@keyframes lineFloat {
+
+    0% {
+        translate: 0 0;
+    }
+
+    50% {
+        translate: 40px -30px;
+    }
+
+    100% {
+        translate: -30px 40px;
+    }
+}
+/* ================================================================
+   🧱 MAIN WRAPPER
+================================================================ */
+
+.wrap {
+    max-width: var(--maxw);
+
+    margin: 40px auto;
+
+    padding:
+        0 var(--space-4);
+
+    /*
+       IMPORTANT:
+       Keep wrapper above the shapes,
+       BUT don't give cards opaque backgrounds.
+    */
+    position: relative;
+
+    z-index: 1;
+}
+
+
+/* ================================================================
+   📐 GRID
+================================================================ */
+
+.grid {
+    display: grid;
+
+    grid-template-columns:
+        var(--sidebar-w)
+        1fr;
+
+    gap: var(--space-5);
+}
+
+@media (max-width: 900px) {
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* ================================================================
+   ◀️ SIDEBAR
+================================================================ */
+
+.sidebar {
+
+    position: sticky;
+    top: 20px;
+
+    align-self: start;
+
+    /*
+       IMPORTANT:
+
+       Semi-transparent gradient.
+
+       This allows the background objects to remain visible
+       through the sidebar.
+    */
+    background:
+        linear-gradient(
+            120deg,
+
+            color-mix(
+                in srgb,
+                var(--sidebar) 82%,
+                transparent
+            ),
+
+            color-mix(
+                in srgb,
+                var(--sidebar) 58%,
+                var(--card)
+            ),
+
+            color-mix(
+                in srgb,
+                var(--sidebar) 82%,
+                transparent
+            ),
+
+            color-mix(
+                in srgb,
+                var(--sidebar) 60%,
+                var(--card)
+            )
+        );
+
+    background-size: 300% 300%;
+
+    animation:
+        card-bg-shift 8s ease infinite;
+
+    color: var(--sidebar-ink);
+
+    border-radius: var(--radius);
+
+    overflow: hidden;
+
+    box-shadow: var(--ring);
+
+    /*
+       DON'T use isolation:isolate here.
+       It would create a new stacking context and make
+       the background layering much harder.
+    */
+}
+
+
+/* ================================================================
+   SIDEBAR HEADER
+================================================================ */
+
+.side-head {
+
+    padding:
+        var(--space-5)
+        var(--space-5)
+        var(--space-4);
+
+    display: grid;
+
+    grid-template-columns:
+        96px
+        1fr;
+
+    gap: var(--space-4);
+
+    align-items: center;
+
+    position: relative;
+
+    z-index: 5;
+}
+
+
+.avatar {
+
+    width: 96px;
+    height: 96px;
+
+    border-radius: 50%;
+
+    overflow: hidden;
+
+    position: relative;
+
+    z-index: 5;
+}
+
+.avatar img {
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    object-position: top;
+}
+
+
+.name {
+
+    margin: 0;
+
+    font-size:
+        clamp(22px, 4vw, 28px);
+
+    line-height: 1.2;
+}
+
+
+.role {
+
+    margin: .3rem 0 0;
+
+    opacity: .9;
+}
+
+
+/* ================================================================
+   🕹️ THEME TOGGLE
+================================================================ */
+
+.toggle-row {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    padding:
+        0 
+        var(--space-5);
+
+    position: relative;
+
+    z-index: 5;
+}
+
+
+#themeSwitch {
+
+    position: absolute;
+
+    inline-size: 1px;
+    block-size: 1px;
+
+    overflow: hidden;
+
+    clip: rect(0 0 0 0);
+
+    white-space: nowrap;
+}
+
+
+.switch {
+
+    --h: 28px;
+    --w: 54px;
+
+    inline-size: var(--w);
+    block-size: var(--h);
+
+    background:
+        color-mix(
+            in srgb,
+            var(--sidebar-ink) 20%,
+            transparent
+        );
+
+    border:
+        2px solid rgba(255, 255, 255, .35);
+
+    border-radius: 999px;
+
+    position: relative;
+
+    cursor: pointer;
+
+    display: inline-block;
+}
+
+.switch::after {
+
+    content: "";
+
+    position: absolute;
+
+    inset:
+        2px auto 2px 2px;
+
+    width:
+        calc(var(--h) - 8px);
+
+    border-radius: 50%;
+
+    background:
+        var(--sidebar-ink);
+
+    transition:
+        transform .25s ease;
+}
+
+:root:has(#themeSwitch:checked)
+.switch::after {
+
+    transform:
+        translateX(
+            calc(var(--w) - var(--h))
+        );
+}
+
+
+.toggle-label {
+
+    font-size: 14px;
+
+    opacity: .95;
+}
+
+
+.hint {
+
+    font-size: 12px;
+
+    opacity: .75;
+
+    padding:
+        0 var(--space-5)
+        var(--space-4);
+
+    position: relative;
+
+    z-index: 5;
+}
+
+
+/* ================================================================
+   SIDEBAR BODY
+================================================================ */
+
+.side-body {
+
+    padding: var(--space-5);
+
+    display: grid;
+
+    gap: var(--space-4);
+
+    position: relative;
+
+    z-index: 2;
+}
+
+
+/* ================================================================
+   SIDEBAR CARDS
+================================================================ */
+
+.side-card {
+
+    /*
+       Semi-transparent gradient.
+       Objects can show through.
+    */
+    background:
+        linear-gradient(
+            120deg,
+
+            color-mix(
+                in srgb,
+                var(--sidebar-ink) 7%,
+                transparent
+            ),
+
+            color-mix(
+                in srgb,
+                var(--sidebar-ink) 15%,
+                transparent
+            ),
+
+            color-mix(
+                in srgb,
+                var(--sidebar-ink) 7%,
+                transparent
+            )
+        );
+
+    background-size: 300% 300%;
+
+    animation:
+        card-bg-shift 8s ease infinite;
+
+    border:
+        1px solid rgba(255, 255, 255, .25);
+
+    border-radius: 12px;
+
+    padding: 14px;
+
+    position: relative;
+
+    z-index: 2;
+}
+
+
+/* ================================================================
+   BADGES
+================================================================ */
+
+.badge {
+
+    display: inline-block;
+
+    padding:
+        4px 10px;
+
+    border-radius: 999px;
+
+    background:
+        color-mix(
+            in srgb,
+            var(--sidebar-ink) 15%,
+            transparent
+        );
+
+    border:
+        1px solid rgba(255, 255, 255, .35);
+
+    margin:
+        0 8px 8px 0;
+
+    font-size: 12px;
+
+    position: relative;
+
+    z-index: 5;
+}
+
+
+/* ================================================================
+   MAIN
+================================================================ */
+
+.main {
+
+    display: grid;
+
+    gap: var(--space-5);
+}
+
+
+/* ================================================================
+   HERO
+================================================================ */
+
+.hero {
+
+    background:
+        linear-gradient(
+            120deg,
+
+            color-mix(
+                in srgb,
+                var(--card) 84%,
+                transparent
+            ),
+
+            color-mix(
+                in srgb,
+                var(--accent) 12%,
+                var(--card)
+            ),
+
+            color-mix(
+                in srgb,
+                var(--card) 84%,
+                transparent
+            ),
+
+            color-mix(
+                in srgb,
+                var(--accent) 8%,
+                var(--card)
+            )
+        );
+
+    background-size: 300% 300%;
+
+    animation:
+        card-bg-shift 8s ease infinite;
+
+    border:
+        1px solid var(--line);
+
+    border-radius:
+        var(--radius);
+
+    box-shadow:
+        var(--ring);
+
+    padding:
+        var(--space-5);
+
+    position: relative;
+
+    z-index: 2;
+}
+
+.hero h1 {
+
+    margin:
+        0 0 6px;
+
+    font-size:
+        clamp(28px, 5vw, 40px);
+}
+
+.hero p {
+
+    margin: 0;
+
+    color:
+        var(--muted);
+}
+
+
+/* ================================================================
+   CARDS
+================================================================ */
+
+.cards {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap:
+        var(--space-4);
+}
+
+
+.cardy {
+
+    background:
+        linear-gradient(
+            120deg,
+
+            color-mix(
+                in srgb,
+                var(--card) 84%,
+                transparent
+            ),
+
+            color-mix(
+                in srgb,
+                var(--accent) 12%,
+                var(--card)
+            ),
+
+            color-mix(
+                in srgb,
+                var(--card) 84%,
+                transparent
+            ),
+
+            color-mix(
+                in srgb,
+                var(--accent) 8%,
+                var(--card)
+            )
+        );
+
+    background-size:
+        300% 300%;
+
+    animation:
+        card-bg-shift 8s ease infinite;
+
+    border:
+        1px solid var(--line);
+
+    border-radius:
+        14px;
+
+    padding:
+        18px;
+
+    box-shadow:
+        var(--ring);
+
+    position: relative;
+
+    z-index: 2;
+}
+
+
+.cardy h3 {
+
+    margin:
+        0 0 8px;
+
+    font-size: 16px;
+
+    text-transform:
+        uppercase;
+
+    letter-spacing:
+        .3px;
+
+    color:
+        var(--muted);
+}
+
+
+@media (max-width: 1000px) {
+
+    .cards {
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+
+    .sidebar {
+        position: static;
+    }
+}
+
+
+@media (max-width: 640px) {
+
+    .cards {
+        grid-template-columns:
+            1fr;
+    }
+
+    .sidebar {
+        position: static;
+    }
+}
+
+
+/* ================================================================
+   TIMELINE
+================================================================ */
+
+.timeline {
+
+    background:
+        linear-gradient(
+            120deg,
+
+            color-mix(
+                in srgb,
+                var(--card) 84%,
+                transparent
+            ),
+
+            color-mix(
+                in srgb,
+                var(--accent) 12%,
+                var(--card)
+            ),
+
+            color-mix(
+                in srgb,
+                var(--card) 84%,
+                transparent
+            ),
+
+            color-mix(
+                in srgb,
+                var(--accent) 8%,
+                var(--card)
+            )
+        );
+
+    background-size:
+        300% 300%;
+
+    animation:
+        card-bg-shift 8s ease infinite;
+
+    border:
+        1px solid var(--line);
+
+    border-radius:
+        14px;
+
+    padding:
+        var(--space-5);
+
+    box-shadow:
+        var(--ring);
+
+    position: relative;
+
+    z-index: 2;
+}
+
+
+.tl-item {
+
+    display: grid;
+
+    grid-template-columns:
+        1fr auto;
+
+    gap: 10px;
+
+    padding:
+        16px 0
+        16px 28px;
+
+    border-bottom:
+        1px dashed var(--line);
+
+    position: relative;
+
+    z-index: 3;
+}
+
+.tl-item:last-child {
+    border-bottom: 0;
+}
+
+.tl-role {
+    font-weight: 700;
+}
+
+.tl-where {
+    color: var(--muted);
+}
+
+.tl-when {
+
+    color: var(--muted);
+
+    font-size: 14px;
+}
+
+.tl-list {
+    margin:
+        8px 0 0 18px;
+}
+
+
+/* ================================================================
+   LINKS
+================================================================ */
+
+.links {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap:
+        12px 18px;
+
+    font-size: 14px;
+
+    margin-top: 8px;
+
+    position: relative;
+
+    z-index: 5;
+}
+
+.icon {
+
+    width: 18px;
+    height: 18px;
+
+    flex: none;
+}
+
+
+/* ================================================================
+   ✨ ANIMATION
+================================================================ */
+
+@keyframes card-bg-shift {
+
+    0% {
+        background-position:
+            0% 50%;
+    }
+
+    50% {
+        background-position:
+            100% 50%;
+    }
+
+    100% {
+        background-position:
+            0% 50%;
+    }
+}
+
+
+/* ================================================================
+   ✨ HOVER TRANSITIONS
+================================================================ */
+
+.avatar,
+.switch,
+.side-card,
+.cardy,
+.sidebar,
+.timeline,
+.badge,
+.hero,
+.tl-item,
+.links a,
+.links > span,
+.icon,
+h1 span,
+h2 span,
+h3 span,
+.role span,
+.tl-role span,
+.tl-where span,
+.tl-when span {
+
+    transition:
+        transform .3s ease,
+        box-shadow .3s ease,
+        color .3s ease,
+        text-shadow .3s ease,
+        border-color .3s ease;
+}
+
+
+.avatar,
+.switch,
+.side-card,
+.cardy,
+.sidebar,
+.timeline,
+.badge,
+.hero {
+
+    will-change:
+        transform;
+}
+
+
+.avatar:hover,
+.switch:hover,
+.sidebar:hover,
+.side-card:hover,
+.cardy:hover,
+.timeline:hover,
+.badge:hover,
+.hero:hover {
+
+    transform:
+        translateY(-2px) scale(1.02);
+
+    box-shadow:
+        0 14px 32px
+        rgba(2, 6, 23, .14);
+}
+
+
+.avatar:hover {
+    transform:
+        scale(1.05);
+}
+
+
+/* ================================================================
+   TEXT HOVER
+================================================================ */
+
+h1 span,
+h2 span,
+h3 span,
+.role span,
+.tl-role span,
+.tl-where span,
+.tl-when span {
+
+    display: inline-block;
+
+    position: relative;
+
+    z-index: 10;
+}
+
+
+h1 span:hover,
+h2 span:hover,
+h3 span:hover,
+.role span:hover,
+.tl-role span:hover,
+.tl-where span:hover,
+.tl-when span:hover {
+
+    transform:
+        scale(1.05);
+
+    text-shadow:
+        0 4px 12px
+        rgba(0, 0, 0, .18);
+}
+
+
+/* ================================================================
+   CONTACT HOVER
+================================================================ */
+
+.links a,
+.links > span {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 7px;
+
+    position: relative;
+
+    z-index: 10;
+}
+
+.links a:hover,
+.links > span:hover {
+
+    transform:
+        translateX(5px);
+}
+
+.links .icon {
+
+    transition:
+        transform .3s ease,
+        filter .3s ease;
+}
+
+.links a:hover .icon,
+.links > span:hover .icon {
+
+    transform:
+        scale(1.2);
+
+    filter:
+        drop-shadow(
+            0 3px 6px
+            rgba(0, 0, 0, .2)
+        );
+}
+
+
+/* ================================================================
+   LIST HOVER
+================================================================ */
+
+.clean li,
+.tl-list li {
+
+    transition:
+        transform .25s ease,
+        color .25s ease;
+
+    position: relative;
+
+    z-index: 5;
+}
+
+.clean li:hover,
+.tl-list li:hover {
+
+    transform:
+        translateX(5px);
+}
+
+.clean li::marker,
+.tl-list li::marker {
+
+    color:
+        var(--accent);
+}
+
+
+/* ================================================================
+   TIMELINE HOVER
+================================================================ */
+
+.tl-item {
+
+    transition:
+        transform .25s ease;
+}
+
+.tl-item:hover {
+
+    transform:
+        translateX(6px);
+}
+
+.tl-item:hover .tl-role span,
+.tl-item:hover .tl-when span {
+
+    color:
+        var(--accent);
+}
+
+
+/* ================================================================
+   TIMELINE DOT
+================================================================ */
+
+.tl-item::after {
+
+    content: "";
+
+    position: absolute;
+
+    left: 5px;
+    top: 20px;
+
+    width: 14px;
+    height: 14px;
+
+    border-radius: 50%;
+
+    border:
+        3px solid var(--accent);
+
+    background:
+        var(--card);
+
+    opacity: 0;
+
+    transform:
+        scale(0);
+
+    transition:
+        opacity .3s ease,
+        transform .3s ease,
+        background-color .3s ease,
+        box-shadow .3s ease;
+}
+
+.tl-item:hover::after {
+
+    opacity: 1;
+
+    transform:
+        scale(1.2);
+
+    background:
+        var(--accent);
+
+    box-shadow:
+        0 0 0 5px
+        color-mix(
+            in srgb,
+            var(--accent) 20%,
+            transparent
+        );
+}
+
+
+/* ================================================================
+   ✨ ANIMATED BORDER
+================================================================ */
+
+.side-card::before,
+.cardy::before,
+.timeline::before,
+.sidebar::before,
+.avatar::before,
+.hero::before {
+
+    content: "";
+
+    position: absolute;
+
+    inset: -1px;
+
+    border:
+        2px solid var(--accent);
+
+    border-radius:
+        inherit;
+
+    clip-path:
+        inset(0 100% 100% 0);
+
+    transition:
+        clip-path .6s ease;
+
+    pointer-events:
+        none;
+
+    z-index: 1;
+}
+
+
+.side-card:hover::before,
+.sidebar:hover::before,
+.avatar:hover::before,
+.cardy:hover::before,
+.timeline:hover::before,
+.hero:hover::before {
+
+    clip-path:
+        inset(0 0 0 0);
+}
+
+
+/* ================================================================
+   ✨ PAGE MOUSE GLOW
+================================================================ */
+
+body::after {
+
+    content: "";
+
+    position: fixed;
+
+    width: 250px;
+    height: 250px;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle,
+            color-mix(
+                in srgb,
+                var(--accent) 15%,
+                transparent
+            ),
+            transparent 70%
+        );
+
+    left:
+        var(--page-glow-x);
+
+    top:
+        var(--page-glow-y);
+
+    transform:
+        translate(-50%, -50%);
+
+    pointer-events:
+        none;
+
+    z-index: 9999;
+
+    opacity: 0;
+
+    transition:
+        opacity .2s ease;
+}
+
+body.mouse-active::after {
+    opacity: 1;
+}
+
+
+/* ================================================================
+   ✨ SCROLL REVEAL
+================================================================ */
+
+.hero,
+.cardy,
+.timeline,
+.side-card {
+
+    opacity: 0;
+
+    translate:
+        0 24px;
+}
+
+.hero.in-view,
+.cardy.in-view,
+.timeline.in-view,
+.side-card.in-view {
+
+    opacity: 1;
+
+    translate:
+        0 0;
+}
+
+
+/* ================================================================
+   STAGGERED LIST REVEAL
+================================================================ */
+
+.clean li,
+.tl-list li {
+
+    opacity: 0;
+
+    translate:
+        -12px 0;
+}
+
+.clean.in-view li,
+.tl-list.in-view li {
+
+    opacity: 1;
+
+    translate:
+        0 0;
+}
+
+.clean.in-view li:nth-child(1),
+.tl-list.in-view li:nth-child(1) {
+    transition-delay: .05s;
+}
+
+.clean.in-view li:nth-child(2),
+.tl-list.in-view li:nth-child(2) {
+    transition-delay: .15s;
+}
+
+.clean.in-view li:nth-child(3),
+.tl-list.in-view li:nth-child(3) {
+    transition-delay: .25s;
+}
+
+.clean.in-view li:nth-child(4),
+.tl-list.in-view li:nth-child(4) {
+    transition-delay: .35s;
+}
+
+.clean.in-view li:nth-child(5),
+.tl-list.in-view li:nth-child(5) {
+    transition-delay: .45s;
+}
+
+
+/* ================================================================
+   🖨️ PRINT
+================================================================ */
+
+@media print {
+
+    body {
+        background: #fff;
+    }
+
+    .background-shapes {
+        display: none;
+    }
+
+    .wrap {
+        margin: 0;
+    }
+
+    .sidebar {
+        position: static;
+        box-shadow: none;
+    }
+
+    .switch,
+    .toggle-label,
+    .hint {
+        display: none;
+    }
+
+    a {
+        color: #000;
+        text-decoration: none;
+    }
+
+    .hero,
+    .cardy,
+    .timeline {
+        box-shadow: none;
+    }
+}
+
+
+/* ================================================================
+   ♿ REDUCED MOTION
+================================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+
+        transition: none !important;
+
+        animation: none !important;
+    }
+}
+
+/* ================================================================
+   ✨ GLOWING CURSOR ROPE
+================================================================ */
+
+body {
+    cursor: none;
+}
+
+#cursorRope {
+    position: fixed;
+    inset: 0;
+
+    width: 100vw;
+    height: 100vh;
+
+    pointer-events: none;
+
+    z-index: 99999;
+}

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hazem Ahmad – .NET Backend Developer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!--
+================================================================
+  Particles EFFECTS
+================================================================ 
+-->
+  <canvas id="particleNetwork"></canvas>
+
+<!-- ================================================================
+     GLOWING CURSOR ROPE
+================================================================ -->
+
+<canvas id="cursorRope" aria-hidden="true"></canvas>
+  
+  <!-- ================================ HERO (always visible; not snapped) ================================ -->
+  <header class="hero" aria-label="Intro">
+    <div class="hero-inner">
+      <div class="avatar" role="img" aria-label="Profile photo">
+        <img src="images/HazemAhmadProfilePicture.jpg" alt="Hazem Ahmad portrait" loading="lazy" />
+      </div>
+
+      <div class="title">
+        <h1>HAZEM AHMAD</h1>
+        <p class="muted">.NET Backend Developer • C# • ASP.NET Core • SQL Server</p>
+
+        <nav class="hero-nav" aria-label="Sections">
+          <a class="pill" href="#about">About</a>
+          <a class="pill" href="#skills">Skills</a>
+          <a class="pill" href="#experience">Experience</a>
+          <a class="pill" href="#projects">Projects</a>
+          <a class="pill" href="#education">Education</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================================ SCROLL-SNAP CONTAINER ================================ -->
+  <main class="snap" aria-label="Scrollable resume">
+
+    <!-- ▸ ABOUT -->
+    <section id="about" class="section">
+      <article class="card" aria-labelledby="about-title">
+        <h2 id="about-title">About</h2>
+        <p class="lead">
+          Backend Developer with 3+ years of experience building secure, scalable REST APIs
+          that can power any front-end — web, mobile, or desktop. Experienced in delivering
+          fully documented, production-ready systems with a strong focus on clean architecture
+          and maintainability.
+        </p>
+        <ul class="clean">
+          <li><strong>Location:</strong> Baghdad, Iraq</li>
+          <li><strong>Languages:</strong> Arabic (Native), English (Fluent)</li>
+          <li><strong>Contact:</strong> HazemAhmad01234@gmail.com • +964 781 681 4916</li>
+          <li><strong>Links:</strong> github.com/HazemAhmadHaz • linkedin.com/in/hazem-ahmadhaz</li>
+        </ul>
+      </article>
+    </section>
+
+    <!-- ▸ SKILLS (donut meters use --val for percentage) -->
+    <section id="skills" class="section">
+      <article class="card" aria-labelledby="skills-title">
+        <h2 id="skills-title">Skills</h2>
+        <p class="muted">
+          CSS donuts below are pure CSS (<code>conic-gradient</code>). Set values with <code>--val</code>.
+        </p>
+
+        <div class="skills" role="list">
+
+          <div role="listitem" class="skill">
+            <div class="donut" style="--val: 90">
+              <div class="shine"></div>
+              <span>90%</span>
+            </div>
+            <p><strong>C# / ASP.NET Core</strong><br><span class="muted">REST APIs, JWT, Clean Architecture</span></p>
+          </div>
+
+          <div role="listitem" class="skill">
+            <div class="donut" style="--val: 85">
+              <div class="shine"></div>
+              <span>85%</span>
+            </div>
+            <p><strong>SQL Server / EF Core</strong><br><span class="muted">Code First, Migrations, Query Optimization</span></p>
+          </div>
+
+          <div role="listitem" class="skill">
+            <div class="donut" style="--val: 80">
+              <div class="shine"></div>
+              <span>80%</span>
+            </div>
+            <p><strong>Architecture & Design</strong><br><span class="muted">Repository Pattern, DTO, SOLID</span></p>
+          </div>
+
+          <div role="listitem" class="skill">
+            <div class="donut" style="--val: 78">
+              <div class="shine"></div>
+              <span>78%</span>
+            </div>
+            <p><strong>Tools</strong><br><span class="muted">Git, GitHub, Swagger, Postman</span></p>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ▸ EXPERIENCE (native accordion) -->
+    <section id="experience" class="section">
+      <article class="card" aria-labelledby="exp-title">
+        <h2 id="exp-title">Experience</h2>
+
+        <details>
+          <summary>
+            Training Center Management System <span class="when">• 07/2026—08/2026</span>
+          </summary>
+          <ul class="clean muted">
+            <li>Designed and developed a RESTful backend API using ASP.NET Core Web API (.NET 8) with clean layered architecture.</li>
+            <li>Implemented JWT authentication with refresh tokens, role-based authorization, and secure password hashing.</li>
+            <li>Used EF Core (Code First, Fluent API) with Repository, Service Layer, and DTO patterns; added fluent validation, centralized exception handling, pagination/filtering, Serilog logging, and full Swagger documentation.</li>
+          </ul>
+        </details>
+
+        <details>
+          <summary>
+            Driving License Management System (DVLD) <span class="when">• 05/2025—10/2025</span>
+          </summary>
+          <ul class="clean muted">
+            <li>Developed a production-style system with 25+ Windows Forms covering authentication, user management, license issuance, renewals, testing workflows, and reporting.</li>
+            <li>Designed a relational SQL Server database integrated via ADO.NET, applying clean architecture and OOP across Presentation, Business Logic, and Data Access layers.</li>
+          </ul>
+        </details>
+      </article>
+    </section>
+
+    <!-- ▸ PROJECTS (glass cards + hover lift) -->
+    <section id="projects" class="section">
+      <article class="card" aria-labelledby="proj-title">
+        <h2 id="proj-title">Selected Projects</h2>
+
+        <div class="projects">
+          <a class="proj" href="#" aria-label="Training Center Management System">
+            <h3>Training Center Management System</h3>
+            <p class="muted">C#, ASP.NET Core, EF Core, SQL Server, JWT — secure REST API with clean layered architecture.</p>
+          </a>
+
+          <a class="proj" href="#" aria-label="Driving License Management System (DVLD)">
+            <h3>Driving License Management System (DVLD)</h3>
+            <p class="muted">C#, WinForms, SQL Server, ADO.NET — 25+ forms covering licensing, testing, and reporting.</p>
+          </a>
+
+          <a class="proj" href="#" aria-label="Bank Management System">
+            <h3>Bank Management System</h3>
+            <p class="muted">C++, Console App, OOP — secure authentication with deposits, withdrawals, transfers, and reporting.</p>
+          </a>
+        </div>
+      </article>
+    </section>
+
+    <!-- ▸ EDUCATION -->
+    <section id="education" class="section">
+      <article class="card" aria-labelledby="edu-title">
+        <h2 id="edu-title">Education</h2>
+        <p>
+          <strong>High School Diploma</strong><br/>
+          Al-Khadraa Unique High School • 01/2016—01/2022
+        </p>
+        <ul class="clean muted">
+          <li>30+ certifications in C++, C#, .NET, OOP, Data Structures, Algorithms, SQL, ADO.NET, REST APIs, API Security, and Entity Framework Core (08/2023—08/2026)</li>
+          <li>Source: ProgrammingAdvices.com & others</li>
+        </ul>
+      </article>
+    </section>
+
+    <!-- 🧭 The sticky dot nav must be a sibling AFTER the sections
+         so the :target ~ .dotnav highlighting selectors can match. -->
+    <nav class="dotnav" aria-label="Quick section nav">
+      <a href="#about" title="About"></a>
+      <a href="#skills" title="Skills"></a>
+      <a href="#experience" title="Experience"></a>
+      <a href="#projects" title="Projects"></a>
+      <a href="#education" title="Education"></a>
+    </nav>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

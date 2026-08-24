@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>CSS Background Shorthand Example</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+
+            /* Background for the whole page */
+            background: url("/Images/Cat-HD-Wallpaper-1024x576.jpg")
+                        no-repeat fixed center / cover;
+
+            color: white;
+        }
+
+        .Main {
+            height: 70vh;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .MainTitle {
+            background-color: rgba(0, 0, 0, 0.6);
+            color: white;
+            padding: 20px;
+            font-size: 50px;
+        }
+
+        .info {
+            background-color: rgba(0, 0, 0, 0.6);
+            padding: 20px;
+            text-align: center;
+            width: fit-content;
+            margin: auto;
+            height: fit-content;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="Main">
+        <h1 class="MainTitle">
+            Welcome to Our Website
+            <br>
+            <small>Experience the power of CSS background shorthand!</small>
+        </h1>
+    </div>
+
+    <div class="info">
+        <h2>About Our Design</h2>
+
+        <p>
+            The background shorthand property helps us combine multiple
+            background styles into one concise declaration.
+        </p>
+    </div>
+
+</body>
+
+</html>

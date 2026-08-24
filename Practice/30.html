@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Implicit Columns with grid-auto-columns</title>
+  <style>
+    *
+    {
+      box-sizing: border-box; margin: 0; padding: 0;
+    }
+    .container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+    }
+     
+    .item {
+      background: pink;
+      border: 1px solid grey;
+      border-radius: 4px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .item-content
+    {
+      padding: 0.5rem 1rem;
+      flex: 1;
+    }
+    .item-content h3
+    {
+      margin-bottom: 0.5rem;
+    }
+    .item img
+    {
+      width: 100%; height: auto;
+    }
+  </style>
+</head>
+<body>
+    <h1>Product Cards</h1>
+    <div class="container">
+      <div class="item">
+        <img src="/14 Practical Grid Exampls/Products/1.jpg">
+        <div class="item-content">
+          <h3>Item 1</h3>
+          <p>Short description of product 1.</p>
+        </div>
+      </div>  
+      
+      <div class="item">
+        <img src="/14 Practical Grid Exampls/Products/2.jpg">
+        <div class="item-content">
+          <h3>Item 2</h3>
+          <p>Short description of product 2.</p>
+        </div>
+      </div>  
+      
+      <div class="item">
+        <img src="/14 Practical Grid Exampls/Products/3.jpg">
+        <div class="item-content">
+          <h3>Item 3</h3>
+          <p>Short description of product 3.</p>
+        </div>
+      </div>  
+      
+      <div class="item">
+        <img src="/14 Practical Grid Exampls/Products/4.jpg">
+        <div class="item-content">
+          <h3>Item 4</h3>
+          <p>Short description of product 4.</p>
+        </div>
+      </div>  
+      
+      <div class="item">
+        <img src="/14 Practical Grid Exampls/Products/5.jpg">
+        <div class="item-content">
+          <h3>Item 5</h3>
+          <p>Short description of product 5.</p>
+        </div>
+      </div>  
+      
+      <div class="item">
+        <img src="/14 Practical Grid Exampls/Products/5.jpg">
+        <div class="item-content">
+          <h3>Item 6</h3>
+          <p>Short description of product 6.</p>
+        </div>
+      </div>  
+      
+    </div>
+</body>
+</html>

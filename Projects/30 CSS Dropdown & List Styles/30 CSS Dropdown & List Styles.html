@@ -1,0 +1,1494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>30 CSS Dropdowns & Lists – Effects Gallery (No JS)</title>
+<style>
+/* ──────────────────────────────────────────────────────────────────────────────
+│  ╔═════════════════════════════════════════════════════════════════════════╗
+│  ║                           CODE OVERVIEW                                 ║
+│  ╚═════════════════════════════════════════════════════════════════════════╝
+│  • Purpose → A single HTML/CSS page showcasing **30 distinct styles**:     │
+│      - 15 custom dropdown (<select>) styles (.dd-1 … .dd-15)               │
+│      - 15 list styles for <ul>/<ol> (.ls-16 … .ls-30)                      │
+│    No JavaScript. Each style has its own class with clear comments.        │
+│                                                                             │
+│  • Layout → Two sections in responsive grids. Each cell shows a label and  │
+│              the styled component.                                          │
+│                                                                             │
+│  • Techniques → gradients, glassmorphism, neon glow, double-borders,       │
+│    outline→fill, metallic sheens, zebra/timeline/tag lists, ::marker,      │
+│    counters, data-URI SVG icons, and accessible focus rings.               │
+│                                                                             │
+│  • Accessibility → Real <select> elements with keyboard support,           │
+│    `color-scheme: dark` for dropdown popups (supported UAs),               │
+│    high-contrast text, and :focus-visible rings.                           │
+└──────────────────────────────────────────────────────────────────────────────*/
+
+:root{
+  --bg: #0b1220;         /* page backdrop */
+  --panel: #0f172a;      /* panel/card */
+  --ink: #e5e7eb;        /* primary text */
+  --muted: #9aa4b2;      /* secondary text */
+  --ring: 0 0 0 3px rgba(34,211,238,.45);
+  --brand1: #22d3ee;     /* cyan */
+  --brand2: #a78bfa;     /* violet */
+  --bd: rgba(255,255,255,.16);
+  --radius: 14px;
+}
+@media (prefers-color-scheme: light){
+  :root{
+    --bg:#f5f7fb; --panel:#ffffff; --ink:#0f172a; --muted:#4b5563; --bd: rgba(0,0,0,.15);
+    --ring: 0 0 0 3px rgba(14,165,233,.35);
+  }
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0; font-family:system-ui,-apple-system,Segoe UI,Inter,Roboto,Arial,sans-serif; color:var(--ink);
+  background: radial-gradient(1200px 700px at 10% -10%, rgba(34,211,238,.10), transparent 60%),
+              radial-gradient(1200px 700px at 100% 0%, rgba(167,139,250,.08), transparent 60%),
+              var(--bg);
+}
+.header{max-width:1150px;margin:36px auto 8px;padding:0 16px}
+.header h1{margin:0 0 6px;font-weight:800}
+.header p{margin:0;color:var(--muted)}
+.wrapper{max-width:1150px;margin:16px auto 64px;padding:16px;background:color-mix(in oklab,var(--panel) 92%,transparent);border:1px solid var(--bd);border-radius:18px;box-shadow:0 24px 70px rgba(0,0,0,.28)}
+
+/* ───────── Shared grids ───────── */
+.grid{display:grid;grid-template-columns: repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.cell{display:flex;flex-direction:column;gap:10px;padding:16px;border:1px dashed var(--bd);border-radius:14px;background:color-mix(in oklab,var(--panel) 94%,transparent)}
+.cell .title{font-weight:700;color:var(--muted)}
+
+.badge{font:600 .8rem/1 system-ui; color:#0b1220; background:linear-gradient(135deg,var(--brand1),var(--brand2)); padding:2px 8px; border-radius:999px}
+
+/* ───────────────────────────────── Dropdowns (base + 15 variants) ───────────────────────────────── */
+/* Base select look; variants layer on top with their own class (.dd-N) */
+.select{ /* shared visual baseline for all dropdowns */
+  --sel-bg: #0f1a30;          /* background for closed state */
+  --sel-ink: #e8efff;         /* text color */
+  --sel-bd: var(--bd);        /* border color */
+  width:100%; padding:12px 42px 12px 14px; border-radius:12px; border:1px solid var(--sel-bd);
+  background-color: var(--sel-bg); color: var(--sel-ink);
+  font: 600 0.95rem/1.2 system-ui, sans-serif;
+  transition: border-color .18s ease, box-shadow .18s ease, filter .18s ease, background .18s ease;
+  appearance:none; -webkit-appearance:none; -moz-appearance:none;
+  color-scheme: dark;         /* hint dark popup where supported */
+}
+.select:focus-visible{ outline:none; box-shadow: var(--ring); border-color:transparent }
+
+/* Custom chevron for all dropdowns via the wrapper pseudo-element */
+.select-wrap{ position:relative }
+.select-wrap::after{
+  content:""; position:absolute; right:12px; top:50%; transform:translateY(-50%);
+  width:18px; height:18px; pointer-events:none; opacity:.95;
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>');
+  background-repeat:no-repeat; background-size:18px 18px;
+}
+
+/* Make opened menu dark/legible in engines that inherit option styles */
+select option, select optgroup{ background-color:#0f1a30; color:#e8efff }
+
+/* ───────── 15 dropdown variants: .dd-1 … .dd-15 ───────── */
+/* 1) Solid brand */
+.dd-1{ background: linear-gradient(135deg,var(--brand1),var(--brand2)); color:#0b1220; border:none }
+.dd-1:hover{ filter: brightness(1.05) }
+
+/* 2) Gradient border (double bg) */
+.dd-2{ background:
+  linear-gradient(var(--sel-bg),var(--sel-bg)) padding-box,
+  linear-gradient(135deg,var(--brand1),var(--brand2)) border-box;
+  border:2px solid transparent }
+
+/* 3) Ghost outline */
+.dd-3{ background:transparent; color:var(--ink); border-color:color-mix(in oklab,var(--ink) 35%, transparent) }
+.dd-3:hover{ border-color:color-mix(in oklab,var(--ink) 55%, transparent) }
+
+/* 4) Neon glow */
+.dd-4{ border-color:#22d3ee; box-shadow:0 0 14px rgba(34,211,238,.35) inset }
+
+/* 5) Glassmorphism */
+.dd-5{ background: rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.22); backdrop-filter: blur(8px) saturate(120%) }
+.dd-5:hover{ background: rgba(255,255,255,.12) }
+
+/* 6) Pill shape */
+.dd-6{ border-radius:999px }
+
+/* 7) Notched corners via clip-path */
+.dd-7{ clip-path: polygon(10px 0, calc(100% - 10px) 0, 100% 10px, 100% calc(100% - 10px), calc(100% - 10px) 100%, 10px 100%, 0 calc(100% - 10px), 0 10px) }
+
+/* 8) Underline only */
+.dd-8{ border:none; border-bottom:3px solid var(--bd); border-radius:0; background:transparent }
+.dd-8:focus-visible{ box-shadow:none; border-bottom-color: var(--brand1) }
+
+/* 9) Metallic sheen */
+.dd-9{ background:linear-gradient(160deg,#d1d5db 0%,#ffffff 30%,#bfc5cc 50%,#ffffff 70%,#a8b0b9 100%); color:#1f2937 }
+
+/* 10) Rainbow border */
+.dd-10{ background:
+  linear-gradient(var(--sel-bg),var(--sel-bg)) padding-box,
+  linear-gradient(90deg,#ef4444,#f59e0b,#22c55e,#3b82f6,#a855f7) border-box; border:2px solid transparent }
+
+/* 11) Striped fill */
+.dd-11{ background: repeating-linear-gradient(45deg, #0f1a30 0 12px, #0b1324 12px 24px) }
+
+/* 12) Minimal thin border */
+.dd-12{ border-color:#334155 }
+
+/* 13) Double border */
+.dd-13{ border:3px double #3b4b67 }
+
+/* 14) Soft shadow (elevated) */
+.dd-14{ box-shadow: 0 10px 24px rgba(0,0,0,.35) }
+
+/* 15) Brutalist thick outline */
+.dd-15{ background:#0b1220; color:#e5e7eb; border:3px solid #e5e7eb }
+
+
+/* ───────────────────────────────── Lists (base + 15 variants) ───────────────────────────────── */
+.list{ /* baseline for lists */
+  margin: 0; padding: 10px 12px 10px 1.25rem; list-style-position: outside;
+  background: color-mix(in oklab,var(--panel) 94%, transparent); border:1px solid var(--bd); border-radius:12px;
+}
+.list li{ padding: 6px 4px; color: var(--ink) }
+
+/* 16) Colored bullets */
+.ls-16{ list-style: disc }
+.ls-16 li::marker{ color: #22d3ee }
+
+/* 17) Checklist with SVG check bullets */
+.ls-17{ list-style: none; padding-left: 0 }
+.ls-17 li{ position:relative; padding-left: 28px }
+.ls-17 li::before{ content:""; position:absolute; left:8px; top:9px; width:14px; height:14px;
+  background-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="%23a7f3d0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>');
+  background-repeat:no-repeat; background-size:14px 14px }
+
+/* 18) Numbered steps (ol with counters) */
+.ls-18{ counter-reset: step; list-style: none; padding-left:0 }
+.ls-18 li{ counter-increment: step; padding-left: 36px; position:relative }
+.ls-18 li::before{ content: counter(step); position:absolute; left:8px; top:6px; width:22px; height:22px; line-height:22px; text-align:center; font-weight:800; color:#0b1220; background:linear-gradient(135deg,var(--brand1),var(--brand2)); border-radius:6px }
+
+/* 19) Vertical timeline */
+.ls-19{ list-style:none; padding-left: 22px; position: relative }
+.ls-19::before{ content:""; position:absolute; left:11px; top:8px; bottom:8px; width:2px; background: linear-gradient(#334155,#64748b) }
+.ls-19 li::before{ content:""; position:absolute; left:-5px;  top:12px; width:10px; height:10px; border-radius:50%; background:#22d3ee; box-shadow:0 0 0 3px rgba(34,211,238,.2) }
+.ls-19 li{ position:relative; padding:10px; }
+
+/* 20) Card list (grid cards) */
+.ls-20{ list-style:none; padding:0; display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:10px }
+.ls-20 li{ background: color-mix(in oklab,var(--panel) 92%, transparent); border:1px solid var(--bd); border-radius:12px; padding:12px; box-shadow:0 8px 20px rgba(0,0,0,.25) }
+.ls-20 li:hover{ transform: translateY(-2px) }
+
+/* 21) Zebra stripes */
+.ls-21 li:nth-child(odd){ background: rgba(255,255,255,.04); border-radius:8px }
+
+/* 22) Dashed dividers */
+.ls-22{ list-style:none; padding-left:0 }
+.ls-22 li{ border-bottom:1px dashed var(--bd) }
+.ls-22 li:last-child{ border-bottom:none }
+
+/* 23) Tags/Chips (inline items) */
+.ls-23{ list-style:none; padding-left:0; display:flex; flex-wrap:wrap; gap:8px }
+.ls-23 li{ background:linear-gradient(135deg,var(--brand1),var(--brand2)); color:#0b1220; padding:6px 10px; border-radius:999px; font-weight:700 }
+
+/* 24) Pill bullets */
+.ls-24{ list-style:none; padding-left:0 }
+.ls-24 li{ position:relative; padding-left:34px }
+.ls-24 li::before{ content:""; position:absolute; left:8px; top:8px; width:18px; height:18px; border-radius:999px; background:linear-gradient(135deg,#0ea5e9,#a78bfa) }
+
+/* 25) Star bullets (SVG) */
+.ls-25{ list-style:none; padding-left:0 }
+.ls-25 li{ position:relative; padding-left:30px }
+.ls-25 li::before{ content:""; position:absolute; left:6px; top:8px; width:18px; height:18px; background-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%23fde68a" stroke="%23f59e0b" stroke-width="1.5"><polygon points="12 2 15 9 22 9 17 14 19 21 12 17 5 21 7 14 2 9 9 9"/></svg>'); background-size:18px 18px; background-repeat:no-repeat }
+
+/* 26) Ribbon marker on left */
+.ls-26{ list-style:none; padding-left:0 }
+.ls-26 li{ position:relative; padding-left:18px }
+.ls-26 li::before{ content:""; position:absolute; left:0; top:0; bottom:0; width:6px; background: linear-gradient(180deg,#22d3ee,#a78bfa) }
+
+/* 27) Gradient ::marker for ordered list */
+.ls-27{ list-style: decimal; counter-reset:item }
+.ls-27 li::marker{ color: #a78bfa }
+
+/* 28) Neon glow bullets */
+.ls-28{ list-style: disc }
+.ls-28 li::marker{ color:#22d3ee; text-shadow: 0 0 8px rgba(34,211,238,.6) }
+
+/* 29) Frosted list items */
+.ls-29 li{ background: rgba(255,255,255,.10); border:1px solid rgba(255,255,255,.25); backdrop-filter: blur(8px) saturate(120%); border-radius:8px; margin:6px 0; padding:8px 10px }
+
+/* 30) Bracketed numerals */
+.ls-30{ counter-reset: num; list-style:none; padding-left:0 }
+.ls-30 li{ counter-increment: num; position:relative; padding-left:42px }
+.ls-30 li::before{ content:"[" counter(num) "]"; position:absolute; left:8px; top:6px; font-weight:800; color:#22d3ee }
+
+/* ================================================================
+   ✨ MODERN CURSOR LIGHT
+   ================================================================ */
+
+body::before {
+    content: "";
+
+    position: fixed;
+
+    width: 300px;
+    height: 300px;
+
+    left: var(--page-glow-x, 50%);
+    top: var(--page-glow-y, 50%);
+
+    transform: translate(-50%, -50%);
+
+    pointer-events: none;
+
+    z-index: 1;
+
+    background:
+        radial-gradient(
+            circle,
+            color-mix(
+                in srgb,
+                var(--brand2) 16%,
+                transparent
+            ) 0%,
+
+            color-mix(
+                in srgb,
+                var(--brand2) 8%,
+                transparent
+            ) 30%,
+
+            transparent 70%
+        );
+
+    filter: blur(20px);
+
+    opacity: 0;
+
+    transition:
+        opacity .35s ease;
+}
+
+
+/* JavaScript adds this class after the mouse moves */
+
+body.mouse-active::before {
+    opacity: 1;
+}
+
+
+/* ================================================================
+   🖱️ HIDE NORMAL CURSOR
+   ================================================================ */
+
+* {
+    cursor: none !important;
+}
+
+
+/* ================================================================
+   🎯 CURSOR CONTAINER
+   ================================================================ */
+
+.goo-cursor {
+    position: fixed;
+
+    inset: 0;
+
+    width: 0;
+    height: 0;
+
+    pointer-events: none;
+
+    z-index: 999999;
+}
+
+
+/* ================================================================
+   ✨ ALL CURSOR BLOBS
+   ================================================================ */
+
+.blob {
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    border-radius: 50%;
+
+    transform:
+        translate(-50%, -50%);
+
+    pointer-events: none;
+
+    transition:
+        width .25s cubic-bezier(.2,.8,.2,1),
+        height .25s cubic-bezier(.2,.8,.2,1),
+        opacity .25s ease,
+        background .25s ease;
+}
+
+
+/* ================================================================
+   🎯 CORE
+   ================================================================ */
+
+.blob-1 {
+
+    width: 8px;
+    height: 8px;
+
+    background: #ffffff;
+
+    opacity: 1;
+
+    box-shadow:
+        0 0 5px var(--brand2),
+        0 0 12px var(--brand2),
+        0 0 25px color-mix(
+            in srgb,
+            var(--brand2) 100%,
+            transparent
+        );
+}
+
+
+/* ================================================================
+   🌊 INNER GLOW
+   ================================================================ */
+
+.blob-2 {
+
+    width: 12px;
+    height: 12px;
+
+    background:
+        color-mix(
+            in srgb,
+            var(--brand2) 90%,
+            transparent
+        );
+
+    opacity: .9;
+
+    filter: blur(2px);
+}
+
+
+/* ================================================================
+   🌫️ MEDIUM GLOW
+   ================================================================ */
+
+.blob-3 {
+
+    width: 18px;
+    height: 18px;
+
+    background:
+        color-mix(
+            in srgb,
+            var(--brand2) 80%,
+            transparent
+        );
+
+    opacity: .8;
+
+    filter: blur(4px);
+}
+
+
+/* ================================================================
+   🌌 OUTER GLOW
+   ================================================================ */
+
+.blob-4 {
+
+    width: 24px;
+    height: 24px;
+
+    background:
+        color-mix(
+            in srgb,
+            var(--brand2) 70%,
+            transparent
+        );
+
+    opacity: .7;
+
+    filter: blur(8px);
+}
+
+
+/* ================================================================
+   🌌 VERY SOFT OUTER AURA
+   ================================================================ */
+
+.blob-5 {
+
+    width: 30px;
+    height: 30px;
+
+    background:
+        color-mix(
+            in srgb,
+            var(--brand2) 60%,
+            transparent
+        );
+
+    opacity: .6;
+
+    filter: blur(16px);
+}
+
+
+/* ================================================================
+   ♿ REDUCED MOTION
+   ================================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+
+    body::before {
+        display: none;
+    }
+
+    .goo-cursor {
+        display: none;
+    }
+
+    * {
+        cursor: auto !important;
+    }
+}
+/* ================================================================
+   🧲 MAGNETIC ITEMS
+================================================================ */
+
+.cell,
+.select,
+.list {
+
+    transition:
+        transform .25s ease,
+        box-shadow .25s ease;
+}
+
+
+/* Keep the original project hover effect */
+
+.cell,
+.select,
+.list{
+
+    box-shadow:
+        0 16px 30px rgba(2,6,23,.12);
+}
+
+
+/* ================================================================
+   👁️ SCROLL REVEAL
+================================================================ */
+
+.cell,
+.select,
+.list {
+
+    opacity: 0;
+
+    transform:
+        translateY(25px);
+
+    transition:
+        opacity .7s ease,
+        transform .7s ease;
+}
+
+
+.cell.in-view,
+.list.in-view,
+.select.in-view {
+
+    opacity: 1;
+
+    transform:
+        translateY(0);
+}
+
+/* ================================================================
+   ✨ PARTICLE NETWORK
+================================================================ */
+
+#particleNetwork {
+    position: fixed;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    pointer-events: none;
+
+    z-index: 0;
+}
+</style>
+</head>
+<body>
+      <!--
+================================================================
+  Particles EFFECTS
+================================================================ 
+-->
+  <canvas id="particleNetwork"></canvas>
+
+<!-- ================================================================
+     GLOWING CURSOR ROPE
+================================================================ -->
+
+  <div class="goo-cursor">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+    <div class="blob blob-4"></div>
+    <div class="blob blob-5"></div>
+  </div>
+  
+<!-- ===============================================================  -->
+  <header class="header">
+    <h1>30 CSS Dropdown & List Styles – No JavaScript</h1>
+    <p>15 dropdowns (<span class="badge">.dd‑1 … .dd‑15</span>) and 15 list styles (<span class="badge">.ls‑16 … .ls‑30</span>) with clear comments and accessible focus rings.</p>
+  </header>
+
+  <main class="wrapper">
+    <!-- ========================= DROPDOWNS ========================= -->
+    <h2 style="margin:8px 2px 12px;color:var(--muted)">Dropdown Styles</h2>
+    <section class="grid" aria-label="Dropdowns gallery">
+      <!-- Helper: the same option set reused for each select -->
+      
+      <div class="cell"><div class="title">1) Solid Brand</div>
+        <div class="select-wrap">
+          <select class="select dd-1">
+            <option selected>Choose a plan</option>
+            <option>Starter</option><option>Pro</option><option>Business</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="cell"><div class="title">2) Gradient Border</div>
+        <div class="select-wrap"><select class="select dd-2"><option selected>Choose a plan</option><option>Starter</option><option>Pro</option><option>Business</option></select></div>
+      </div>
+
+      <div class="cell"><div class="title">3) Ghost Outline</div>
+        <div class="select-wrap"><select class="select dd-3"><option selected>Choose a plan</option><option>Starter</option><option>Pro</option><option>Business</option></select></div>
+      </div>
+
+      <div class="cell"><div class="title">4) Neon Glow</div>
+        <div class="select-wrap"><select class="select dd-4"><option selected>Choose a plan</option><option>Starter</option><option>Pro</option><option>Business</option></select></div>
+      </div>
+
+      <div class="cell"><div class="title">5) Glassmorphism</div>
+        <div class="select-wrap"><select class="select dd-5"><option selected>Choose a plan</option><option>Starter</option><option>Pro</option><option>Business</option></select></div>
+      </div>
+
+      <div class="cell"><div class="title">6) Pill</div>
+        <div class="select-wrap"><select class="select dd-6"><option selected>Choose a plan</option><option>Starter</option><option>Pro</option><option>Business</option></select></div>
+      </div>
+
+      <div class="cell"><div class="title">7) Notched Corners</div>
+        <div class="select-wrap"><select class="select dd-7"><option selected>Choose a plan</option><option>Starter</option><option>Pro</option><option>Business</option></select></div>
+      </div>
+
+      <div class="cell"><div class="title">8) Underline Only</div>
+        <div class="select-wrap"><select class="select dd-8"><option selected>Choose a plan</option><option>Starter</option><option>Pro</option><option>Business</option></select></div>
+      </div>
+
+      <div class="cell"><div class="title">9) Metallic Sheen</div>
+        <div class="select-wrap"><select class="select dd-9"><option selected>Choose a plan</option><option>Starter</option><option>Pro</option><option>Business</option></select></div>
+      </div>
+
+      <div class="cell"><div class="title">10) Rainbow Border</div>
+        <div class="select-wrap"><select class="select dd-10"><option selected>Choose a plan</option><option>Starter</option><option>Pro</option><option>Business</option></select></div>
+      </div>
+
+      <div class="cell"><div class="title">11) Striped Fill</div>
+        <div class="select-wrap"><select class="select dd-11"><option selected>Choose a plan</option><option>Starter</option><option>Pro</option><option>Business</option></select></div>
+      </div>
+
+      <div class="cell"><div class="title">12) Minimal Thin Border</div>
+        <div class="select-wrap"><select class="select dd-12"><option selected>Choose a plan</option><option>Starter</option><option>Pro</option><option>Business</option></select></div>
+      </div>
+
+      <div class="cell"><div class="title">13) Double Border</div>
+        <div class="select-wrap"><select class="select dd-13"><option selected>Choose a plan</option><option>Starter</option><option>Pro</option><option>Business</option></select></div>
+      </div>
+
+      <div class="cell"><div class="title">14) Soft Shadow</div>
+        <div class="select-wrap"><select class="select dd-14"><option selected>Choose a plan</option><option>Starter</option><option>Pro</option><option>Business</option></select></div>
+      </div>
+
+      <div class="cell"><div class="title">15) Brutalist Thick Outline</div>
+        <div class="select-wrap"><select class="select dd-15"><option selected>Choose a plan</option><option>Starter</option><option>Pro</option><option>Business</option></select></div>
+      </div>
+    </section>
+
+    <!-- ========================= LISTS ========================= -->
+    <h2 style="margin:22px 2px 12px;color:var(--muted)">List Styles</h2>
+    <section class="grid" aria-label="Lists gallery">
+
+      <div class="cell"><div class="title">16) Colored Bullets</div>
+        <ul class="list ls-16">
+          <li>Responsive layout</li>
+          <li>Accessible focus states</li>
+          <li>Strong color contrast</li>
+        </ul>
+      </div>
+
+      <div class="cell"><div class="title">17) Checklist (SVG)</div>
+        <ul class="list ls-17">
+          <li>Semantic HTML</li>
+          <li>Keyboard friendly</li>
+          <li>Copy‑paste ready</li>
+        </ul>
+      </div>
+
+      <div class="cell"><div class="title">18) Numbered Steps</div>
+        <ol class="list ls-18">
+          <li>Choose a base</li>
+          <li>Apply a variant</li>
+          <li>Test focus states</li>
+        </ol>
+      </div>
+
+      <div class="cell"><div class="title">19) Vertical Timeline</div>
+        <ul class="list ls-19">
+          <li>Sign up</li>
+          <li>Verify email</li>
+          <li>Start building</li>
+        </ul>
+      </div>
+
+      <div class="cell"><div class="title">20) Card Grid List</div>
+        <ul class="list ls-20">
+          <li>Buttons</li><li>Inputs</li><li>Dropdowns</li><li>Lists</li>
+        </ul>
+      </div>
+
+      <div class="cell"><div class="title">21) Zebra Stripes</div>
+        <ul class="list ls-21">
+          <li>First item</li>
+          <li>Second item</li>
+          <li>Third item</li>
+        </ul>
+      </div>
+
+      <div class="cell"><div class="title">22) Dashed Dividers</div>
+        <ul class="list ls-22">
+          <li>Design tokens</li>
+          <li>Component APIs</li>
+          <li>Usage examples</li>
+        </ul>
+      </div>
+
+      <div class="cell"><div class="title">23) Tags / Chips</div>
+        <ul class="list ls-23">
+          <li>UI</li><li>CSS</li><li>HTML</li><li>UX</li>
+        </ul>
+      </div>
+
+      <div class="cell"><div class="title">24) Pill Bullets</div>
+        <ul class="list ls-24">
+          <li>Install</li>
+          <li>Configure</li>
+          <li>Deploy</li>
+        </ul>
+      </div>
+
+      <div class="cell"><div class="title">25) Star Bullets (SVG)</div>
+        <ul class="list ls-25">
+          <li>Favorites</li>
+          <li>Pinned</li>
+          <li>Featured</li>
+        </ul>
+      </div>
+
+      <div class="cell"><div class="title">26) Ribbon Marker</div>
+        <ul class="list ls-26">
+          <li>Overview</li>
+          <li>Docs</li>
+          <li>Changelog</li>
+        </ul>
+      </div>
+
+      <div class="cell"><div class="title">27) Gradient ::marker</div>
+        <ol class="list ls-27">
+          <li>Plan</li>
+          <li>Design</li>
+          <li>Ship</li>
+        </ol>
+      </div>
+
+      <div class="cell"><div class="title">28) Neon Glow Bullets</div>
+        <ul class="list ls-28">
+          <li>Fast</li>
+          <li>Modern</li>
+          <li>Accessible</li>
+        </ul>
+      </div>
+
+      <div class="cell"><div class="title">29) Frosted Items</div>
+        <ul class="list ls-29">
+          <li>Blurred panels</li>
+          <li>Subtle borders</li>
+          <li>Soft lighting</li>
+        </ul>
+      </div>
+
+      <div class="cell"><div class="title">30) Bracketed Numerals</div>
+        <ul class="list ls-30">
+          <li>Alpha</li>
+          <li>Beta</li>
+          <li>Stable</li>
+        </ul>
+      </div>
+
+    </section>
+  </main>
+<script>
+  /* ================================================================
+   ✨ MOUSE PAGE GLOW
+================================================================ */
+
+let mouseMoved = false;
+
+// This listener will activate the css glow if he see the mouse moves
+// First when the page load the mouseNoved is false, when it starts moving it will activate the listener
+// and this will change the mouseMoved to true
+document.addEventListener("mousemove", e => {
+
+    document.body.style.setProperty(
+        "--page-glow-x",
+        `${e.clientX}px`
+    );
+
+    document.body.style.setProperty(
+        "--page-glow-y",
+        `${e.clientY}px`
+    );
+
+    if (!mouseMoved) {
+
+        mouseMoved = true;
+
+        document.body.classList.add(
+            "mouse-active"
+        );
+
+    }
+
+});
+
+/* ================================================================
+   🪢 GLOWING CURSOR
+================================================================ */
+
+
+    (function () {
+        const prefersReducedMotion =
+            window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        const container = document.querySelector('.goo-cursor');
+        const blobs = document.querySelectorAll('.blob');
+
+        if (prefersReducedMotion || !container || blobs.length === 0) return;
+
+        let mouseX = 0, mouseY = 0;
+
+        const positions = Array.from(blobs).map(() => ({ x: 0, y: 0 }));
+        const lagFactors = [0.28, 0.16, 0.11, 0.08, 0.06];
+
+        document.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+        });
+
+        function animate() {
+            let targetX = mouseX;
+            let targetY = mouseY;
+
+            blobs.forEach((blob, i) => {
+                const pos = positions[i];
+                pos.x += (targetX - pos.x) * lagFactors[i];
+                pos.y += (targetY - pos.y) * lagFactors[i];
+                blob.style.left = `${pos.x}px`;
+                blob.style.top = `${pos.y}px`;
+
+                targetX = pos.x;
+                targetY = pos.y;
+            });
+
+            requestAnimationFrame(animate);
+        }
+        animate();
+
+        document.querySelectorAll('button').forEach((el) => {
+            el.addEventListener('mouseenter', () => container.classList.add('hovering'));
+            el.addEventListener('mouseleave', () => container.classList.remove('hovering'));
+        });
+    })();
+
+   
+
+/* ================================================================
+   🧲 MAGNETIC / 3D EFFECT
+================================================================ */
+
+const magneticItems = document.querySelectorAll(
+    ".cell, .select, .list"
+);
+
+
+magneticItems.forEach(item => {
+
+    item.addEventListener("mousemove", e => {
+
+        const rect =
+            item.getBoundingClientRect();
+
+
+        const x =
+            e.clientX -
+            rect.left -
+            rect.width / 2;
+
+
+        const y =
+            e.clientY -
+            rect.top -
+            rect.height / 2;
+
+
+        /*
+            0.08 = subtle movement
+
+            Increase to .15 if you want
+            stronger magnetic movement.
+
+            Your old value was .2.
+        */
+
+        item.style.transform =
+            `translate(${x * 0.0002}px, ${y * 0.0002}px)`;
+
+    });
+
+
+    item.addEventListener("mouseleave", () => {
+
+        item.style.transform = "";
+
+    });
+
+});
+
+/* ================================================================
+   👁️ SCROLL REVEAL
+================================================================ */
+
+const revealElements = document.querySelectorAll(
+    ".cell, .select, .list"
+);
+
+
+const revealObserver =
+    new IntersectionObserver(
+
+        entries => {
+
+            entries.forEach(entry => {
+
+                if (entry.isIntersecting) {
+
+                    entry.target.classList.add(
+                        "in-view"
+                    );
+
+                    revealObserver.unobserve(
+                        entry.target
+                    );
+
+                }
+
+            });
+
+        },
+
+        {
+            threshold: 0.15
+        }
+
+    );
+
+
+revealElements.forEach(element => {
+
+    revealObserver.observe(element);
+
+});
+
+/* ================================================================
+   ⬇️ AUTO SCROLL
+   Starts after 2 seconds.
+   Stops for 1 second at bottom.
+   Returns to the top.
+================================================================ */
+
+const prefersReducedMotion =
+    window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+
+if (!prefersReducedMotion) {
+
+    const SCROLL_SPEED = 1;
+    const START_DELAY_MS = 4000;
+    const PAUSE_AT_BOTTOM_MS = 6000;
+
+    let isScrolling = true;
+    let direction = 1;
+    let animationFrameId = null;
+
+
+    function autoScroll() {
+
+        if (isScrolling) {
+
+            /* Scroll the whole page */
+            window.scrollBy(
+                0,
+                SCROLL_SPEED * direction
+            );
+
+
+            /* Check if we reached the bottom */
+            const isAtBottom =
+                window.innerHeight +
+                window.scrollY >=
+                document.documentElement.scrollHeight - 2;
+
+
+            /* Check if we reached the top */
+            const isAtTop =
+                window.scrollY <= 0;
+
+
+            /* ====================================================
+               BOTTOM
+            ==================================================== */
+
+            if (
+                isAtBottom &&
+                direction === 1
+            ) {
+
+                isScrolling = false;
+
+
+                setTimeout(() => {
+
+                    direction = -1;
+                    isScrolling = true;
+
+                    animationFrameId =
+                        requestAnimationFrame(
+                            autoScroll
+                        );
+
+                }, PAUSE_AT_BOTTOM_MS);
+
+
+                return;
+            }
+
+
+            /* ====================================================
+               TOP
+            ==================================================== */
+
+            if (
+                isAtTop &&
+                direction === -1
+            ) {
+
+                isScrolling = false;
+
+                cancelAnimationFrame(
+                    animationFrameId
+                );
+
+                return;
+            }
+
+        }
+
+
+        animationFrameId =
+            requestAnimationFrame(
+                autoScroll
+            );
+
+    }
+
+
+    /* ============================================================
+       START AFTER 2 SECONDS
+    ============================================================ */
+
+    window.addEventListener(
+        "load",
+        () => {
+
+            setTimeout(() => {
+
+                animationFrameId =
+                    requestAnimationFrame(
+                        autoScroll
+                    );
+
+            }, START_DELAY_MS);
+
+        }
+    );
+
+
+    /* ============================================================
+       STOP WHEN USER MANUALLY SCROLLS
+    ============================================================ */
+
+    const stopAutoScroll = () => {
+
+        isScrolling = false;
+
+    };
+
+
+    window.addEventListener(
+        "wheel",
+        stopAutoScroll,
+        { passive: true }
+    );
+
+
+    window.addEventListener(
+        "touchstart",
+        stopAutoScroll,
+        { passive: true }
+    );
+
+}
+
+/* ================================================================
+   ✨ PARTICLE NETWORK
+================================================================ */
+
+const particleCanvas =
+    document.getElementById("particleNetwork");
+
+if (particleCanvas) {
+
+    const particleCtx =
+        particleCanvas.getContext("2d");
+
+    let particles = [];
+
+    const PARTICLE_COUNT = 90;
+
+    const CONNECTION_DISTANCE = 150;
+
+    const MOUSE_DISTANCE = 120;
+
+    const mouse = {
+        x: null,
+        y: null
+    };
+
+
+    /* ============================================================
+       CANVAS
+    ============================================================ */
+
+    function resizeParticleCanvas() {
+
+        particleCanvas.width =
+            window.innerWidth;
+
+        particleCanvas.height =
+            window.innerHeight;
+
+    }
+
+    resizeParticleCanvas();
+
+    window.addEventListener(
+        "resize",
+        resizeParticleCanvas
+    );
+
+
+    /* ============================================================
+       MOUSE
+    ============================================================ */
+
+    document.addEventListener(
+        "mousemove",
+        e => {
+
+            mouse.x = e.clientX;
+            mouse.y = e.clientY;
+
+        }
+    );
+
+
+    document.addEventListener(
+        "mouseleave",
+        () => {
+
+            mouse.x = null;
+            mouse.y = null;
+
+        }
+    );
+
+
+    /* ============================================================
+       CREATE PARTICLES
+    ============================================================ */
+
+    function createParticles() {
+
+        particles = [];
+
+        for (
+            let i = 0;
+            i < PARTICLE_COUNT;
+            i++
+        ) {
+
+            particles.push({
+
+                x:
+                    Math.random() *
+                    particleCanvas.width,
+
+                y:
+                    Math.random() *
+                    particleCanvas.height,
+
+                vx:
+                    (Math.random() - 0.5) *
+                    0.35,
+
+                vy:
+                    (Math.random() - 0.5) *
+                    0.35,
+
+                size:
+                    Math.random() * 1.2 + 0.7
+
+            });
+
+        }
+
+    }
+
+    createParticles();
+
+
+    /* ============================================================
+       GET ACCENT COLOR
+    ============================================================ */
+
+    function getAccent() {
+
+        return getComputedStyle(
+            document.documentElement
+        )
+        .getPropertyValue("--brand2")
+        .trim();
+
+    }
+
+
+    /* ============================================================
+       DRAW
+    ============================================================ */
+
+    function drawParticles() {
+
+        particleCtx.clearRect(
+            0,
+            0,
+            particleCanvas.width,
+            particleCanvas.height
+        );
+
+
+        const accent =
+            getAccent();
+
+
+        /* ========================================================
+           MOVE PARTICLES
+        ======================================================== */
+
+        particles.forEach(particle => {
+
+            particle.x += particle.vx;
+
+            particle.y += particle.vy;
+
+
+            /* Bounce from edges */
+
+            if (
+                particle.x < 0 ||
+                particle.x >
+                particleCanvas.width
+            ) {
+
+                particle.vx *= -1;
+
+            }
+
+
+            if (
+                particle.y < 0 ||
+                particle.y >
+                particleCanvas.height
+            ) {
+
+                particle.vy *= -1;
+
+            }
+
+
+            /* ====================================================
+               MOUSE REPULSION
+            ==================================================== */
+
+            if (
+                mouse.x !== null &&
+                mouse.y !== null
+            ) {
+
+                const dx =
+                    particle.x -
+                    mouse.x;
+
+                const dy =
+                    particle.y -
+                    mouse.y;
+
+                const distance =
+                    Math.sqrt(
+                        dx * dx +
+                        dy * dy
+                    );
+
+
+                if (
+                    distance <
+                    MOUSE_DISTANCE &&
+                    distance > 0
+                ) {
+
+                    const force =
+                        (
+                            MOUSE_DISTANCE -
+                            distance
+                        ) /
+                        MOUSE_DISTANCE;
+
+
+                    particle.vx +=
+                        (dx / distance) *
+                        force *
+                        0.08;
+
+
+                    particle.vy +=
+                        (dy / distance) *
+                        force *
+                        0.08;
+
+                }
+
+            }
+
+
+            /* Limit velocity */
+
+            particle.vx =
+                Math.max(
+                    -1.2,
+                    Math.min(
+                        1.2,
+                        particle.vx
+                    )
+                );
+
+
+            particle.vy =
+                Math.max(
+                    -1.2,
+                    Math.min(
+                        1.2,
+                        particle.vy
+                    )
+                );
+
+        });
+
+
+        /* ========================================================
+           CONNECTIONS
+        ======================================================== */
+
+        for (
+            let i = 0;
+            i < particles.length;
+            i++
+        ) {
+
+            for (
+                let j = i + 1;
+                j < particles.length;
+                j++
+            ) {
+
+                const a =
+                    particles[i];
+
+                const b =
+                    particles[j];
+
+
+                const dx =
+                    a.x - b.x;
+
+                const dy =
+                    a.y - b.y;
+
+
+                const distance =
+                    Math.sqrt(
+                        dx * dx +
+                        dy * dy
+                    );
+
+
+                if (
+                    distance <
+                    CONNECTION_DISTANCE
+                ) {
+
+                    const opacity =
+                        (
+                            1 -
+                            distance /
+                            CONNECTION_DISTANCE
+                        ) * 0.35;
+
+
+                    particleCtx.beginPath();
+
+
+                    particleCtx.moveTo(
+                        a.x,
+                        a.y
+                    );
+
+
+                    particleCtx.lineTo(
+                        b.x,
+                        b.y
+                    );
+
+
+                    particleCtx.strokeStyle =
+                        accent;
+
+
+                    particleCtx.globalAlpha =
+                        opacity;
+
+
+                    particleCtx.lineWidth =
+                        0.7;
+
+
+                    particleCtx.stroke();
+
+                }
+
+            }
+
+        }
+
+
+        /* ========================================================
+           PARTICLES
+        ======================================================== */
+
+        particleCtx.globalAlpha = 1;
+
+
+        particles.forEach(particle => {
+
+            particleCtx.beginPath();
+
+
+            particleCtx.arc(
+                particle.x,
+                particle.y,
+                particle.size,
+                0,
+                Math.PI * 2
+            );
+
+
+            particleCtx.fillStyle =
+                accent;
+
+
+            particleCtx.shadowBlur =
+                10;
+
+
+            particleCtx.shadowColor =
+                accent;
+
+
+            particleCtx.fill();
+
+        });
+
+
+        particleCtx.shadowBlur = 0;
+
+
+        requestAnimationFrame(
+            drawParticles
+        );
+
+    }
+
+
+    drawParticles();
+
+}
+
+
+</script>
+
+</body>
+</html>

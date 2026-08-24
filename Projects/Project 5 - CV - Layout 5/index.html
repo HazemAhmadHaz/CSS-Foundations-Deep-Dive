@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Hazem Ahmad – .NET Backend Developer</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+
+</head>
+
+<body>
+
+<!--
+================================================================
+ PARTICLES EFFECTS
+================================================================
+-->
+
+<canvas id="particleNetwork"></canvas>
+
+<div id="ambientGlow"></div>
+
+
+<!--
+================================================================
+ GLOWING CURSOR ROPE
+================================================================
+-->
+
+<canvas id="cursorRope" aria-hidden="true"></canvas>
+
+
+<!-- ================================================================ -->
+
+<main class="wrap">
+
+    <!-- ============================================================
+         HEADER / MASTHEAD
+    ============================================================= -->
+
+    <header class="masthead">
+
+        <div class="mast">
+
+            <div class="avatar">
+
+                <img
+                    src="images/HazemAhmadProfilePicture.jpg"
+                    alt="Hazem Ahmad portrait"
+                    loading="lazy"
+                />
+
+            </div>
+
+
+            <div>
+
+                <div class="title">
+
+                    <h1>Hazem Ahmad</h1>
+
+                    <p>
+                        .NET Backend Developer • C# • ASP.NET Core • SQL Server
+                    </p>
+
+                </div>
+
+
+                <div class="meta">
+
+                    <span class="tag">
+                        Baghdad, Iraq
+                    </span>
+
+                    <span class="tag">
+                        [Your Email]
+                    </span>
+
+                    <a
+                        class="tag"
+                        href="#"
+                    >
+                        LinkedIn
+                    </a>
+
+                    <a
+                        class="tag"
+                        href="https://github.com/HazemAhmadHaz"
+                        target="_blank"
+                        rel="noopener"
+                    >
+                        GitHub
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <div class="frame">
+
+        <!-- ============================================================
+             LEFT RAIL
+        ============================================================= -->
+
+        <aside
+            class="rail"
+            aria-label="Project years and quick links"
+        >
+
+            <div class="years">
+
+                <p class="year">
+                    <span class="dot"></span>
+                    <a
+                        class="year-link"
+                        href="#y2026"
+                    >
+                        2026
+                    </a>
+                </p>
+
+
+                <p class="year">
+                    <span class="dot"></span>
+                    <a
+                        class="year-link"
+                        href="#y2025"
+                    >
+                        2025
+                    </a>
+                </p>
+
+
+                <p class="year">
+                    <span class="dot"></span>
+                    <a
+                        class="year-link"
+                        href="#y2024"
+                    >
+                        2024
+                    </a>
+                </p>
+
+            </div>
+
+
+            <div
+                class="links"
+                aria-label="Quick links"
+            >
+
+                <a href="#about">
+                    About
+                </a>
+
+                <a href="#skills">
+                    Skills
+                </a>
+
+                <a href="#projects">
+                    Projects
+                </a>
+
+                <a href="#education">
+                    Education
+                </a>
+
+            </div>
+
+        </aside>
+
+
+        <!-- ============================================================
+             CONTENT COLUMN
+        ============================================================= -->
+
+        <section aria-label="Content column">
+
+
+            <!-- ========================================================
+                 ABOUT
+            ========================================================= -->
+
+            <article
+                id="about"
+                class="section card"
+                aria-labelledby="about-title"
+            >
+
+                <h2 id="about-title">
+                    About
+                </h2>
+
+
+                <p class="lead">
+
+                    Backend Developer specializing in C#, .NET 8,
+                    ASP.NET Core Web API, Entity Framework Core,
+                    and SQL Server. Experienced in building RESTful APIs,
+                    authentication and authorization systems, database-driven
+                    applications, and clean, maintainable backend architectures.
+
+                </p>
+
+            </article>
+
+
+
+            <!-- ========================================================
+                 EXPERIENCE / PROJECT EXPERIENCE
+            ========================================================= -->
+
+            <article
+                class="section card"
+                aria-labelledby="exp-title"
+            >
+
+                <h2 id="exp-title">
+                    Experience
+                </h2>
+
+
+                <div class="exp">
+
+
+                    <!-- ==================================================
+                         2026
+                    =================================================== -->
+
+                    <div
+                        class="job"
+                        id="y2026"
+                        aria-labelledby="y2026-title"
+                    >
+
+                        <div
+                            style="
+                                display:flex;
+                                gap:12px;
+                                align-items:baseline;
+                                flex-wrap:wrap;
+                            "
+                        >
+
+                            <div
+                                class="role"
+                                id="y2026-title"
+                            >
+                                .NET Backend Developer
+                            </div>
+
+
+                            <div class="where">
+                                Training Center Management System
+                            </div>
+
+
+                            <div class="when">
+                                2026
+                            </div>
+
+                        </div>
+
+
+                        <ul class="muted">
+
+                            <li>
+                                Developed a backend system using
+                                ASP.NET Core Web API and .NET 8.
+                            </li>
+
+                            <li>
+                                Implemented Entity Framework Core with
+                                SQL Server using Code First and migrations.
+                            </li>
+
+                            <li>
+                                Built JWT authentication, refresh tokens,
+                                and role-based authorization.
+                            </li>
+
+                            <li>
+                                Applied Repository Pattern, Unit of Work,
+                                DTOs, Dependency Injection, and layered
+                                architecture.
+                            </li>
+
+                            <li>
+                                Added FluentValidation, pagination,
+                                filtering, logging, and audit tracking.
+                            </li>
+
+                            <li>
+                                Documented and tested API endpoints using
+                                Swagger/OpenAPI and Postman.
+                            </li>
+
+                        </ul>
+
+
+                        <p>
+                            <a href="#about">
+                                ↑ Back to top
+                            </a>
+                        </p>
+
+                    </div>
+
+
+
+                    <!-- ==================================================
+                         2025
+                    =================================================== -->
+
+                    <div
+                        class="job"
+                        id="y2025"
+                        aria-labelledby="y2025-title"
+                    >
+
+                        <div
+                            style="
+                                display:flex;
+                                gap:12px;
+                                align-items:baseline;
+                                flex-wrap:wrap;
+                            "
+                        >
+
+                            <div
+                                class="role"
+                                id="y2025-title"
+                            >
+                                C# / .NET Developer
+                            </div>
+
+
+                            <div class="where">
+                                DVLD Management System
+                            </div>
+
+
+                            <div class="when">
+                                May — Oct 2025
+                            </div>
+
+                        </div>
+
+
+                        <ul class="muted">
+
+                            <li>
+                                Built a desktop management application
+                                using C# and Windows Forms.
+                            </li>
+
+                            <li>
+                                Designed database-driven workflows for
+                                managing people, applications, licenses,
+                                and related records.
+                            </li>
+
+                            <li>
+                                Applied object-oriented programming,
+                                layered architecture, and reusable
+                                components.
+                            </li>
+
+                            <li>
+                                Worked with SQL Server for data storage,
+                                querying, and application persistence.
+                            </li>
+
+                        </ul>
+
+
+                        <p>
+                            <a href="#about">
+                                ↑ Back to top
+                            </a>
+                        </p>
+
+                    </div>
+
+
+
+                    <!-- ==================================================
+                         2024
+                    =================================================== -->
+
+                    <div
+                        class="job"
+                        id="y2024"
+                        aria-labelledby="y2024-title"
+                    >
+
+                        <div
+                            style="
+                                display:flex;
+                                gap:12px;
+                                align-items:baseline;
+                                flex-wrap:wrap;
+                            "
+                        >
+
+                            <div
+                                class="role"
+                                id="y2024-title"
+                            >
+                                C# Developer
+                            </div>
+
+
+                            <div class="where">
+                                Clinic Management System
+                            </div>
+
+
+                            <div class="when">
+                                Jun 2024 — Jul 2026
+                            </div>
+
+                        </div>
+
+
+                        <ul class="muted">
+
+                            <li>
+                                Developed a clinic management system
+                                using C# and Windows Forms.
+                            </li>
+
+                            <li>
+                                Designed and implemented database-driven
+                                functionality using SQL Server.
+                            </li>
+
+                            <li>
+                                Structured application logic using
+                                object-oriented programming and
+                                reusable components.
+                            </li>
+
+                            <li>
+                                Built functionality for managing clinic
+                                data and day-to-day administrative workflows.
+                            </li>
+
+                        </ul>
+
+
+                        <p>
+                            <a href="#about">
+                                ↑ Back to top
+                            </a>
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+
+
+            <!-- ========================================================
+                 SKILLS
+            ========================================================= -->
+
+            <article
+                id="skills"
+                class="section card"
+                aria-labelledby="skills-title"
+            >
+
+                <h2 id="skills-title">
+                    Skills & Tools
+                </h2>
+
+
+                <div class="skills">
+
+                    <span class="tag">
+                        C#
+                    </span>
+
+                    <span class="tag">
+                        C++
+                    </span>
+
+                    <span class="tag">
+                        .NET 8
+                    </span>
+
+                    <span class="tag">
+                        ASP.NET Core
+                    </span>
+
+                    <span class="tag">
+                        Web API
+                    </span>
+
+                    <span class="tag">
+                        RESTful APIs
+                    </span>
+
+                    <span class="tag">
+                        Entity Framework Core
+                    </span>
+
+                    <span class="tag">
+                        LINQ
+                    </span>
+
+                    <span class="tag">
+                        SQL Server
+                    </span>
+
+                    <span class="tag">
+                        JWT
+                    </span>
+
+                    <span class="tag">
+                        Refresh Tokens
+                    </span>
+
+                    <span class="tag">
+                        Role-Based Authorization
+                    </span>
+
+                    <span class="tag">
+                        Dependency Injection
+                    </span>
+
+                    <span class="tag">
+                        SOLID
+                    </span>
+
+                    <span class="tag">
+                        Clean Architecture
+                    </span>
+
+                    <span class="tag">
+                        Repository Pattern
+                    </span>
+
+                    <span class="tag">
+                        Unit of Work
+                    </span>
+
+                    <span class="tag">
+                        DTO Pattern
+                    </span>
+
+                    <span class="tag">
+                        FluentValidation
+                    </span>
+
+                    <span class="tag">
+                        Serilog
+                    </span>
+
+                    <span class="tag">
+                        Git
+                    </span>
+
+                    <span class="tag">
+                        GitHub
+                    </span>
+
+                    <span class="tag">
+                        Swagger / OpenAPI
+                    </span>
+
+                    <span class="tag">
+                        Postman
+                    </span>
+
+                    <span class="tag">
+                        WinForms
+                    </span>
+
+                    <span class="tag">
+                        HTML
+                    </span>
+
+                    <span class="tag">
+                        CSS
+                    </span>
+
+                    <span class="tag">
+                        JavaScript
+                    </span>
+
+                </div>
+
+            </article>
+
+
+
+            <!-- ========================================================
+                 PROJECTS
+            ========================================================= -->
+
+            <article
+                id="projects"
+                class="section card"
+                aria-labelledby="proj-title"
+            >
+
+                <h2 id="proj-title">
+                    Selected Projects
+                </h2>
+
+
+                <div class="projects">
+
+
+                    <!-- Training Center -->
+
+                    <div class="proj">
+
+                        <h3>
+                            Training Center Management System
+                        </h3>
+
+                        <p class="muted">
+
+                            ASP.NET Core Web API project built with
+                            .NET 8, Entity Framework Core, and SQL Server.
+                            Includes JWT authentication, refresh tokens,
+                            role-based authorization, DTOs, validation,
+                            pagination, filtering, logging, audit tracking,
+                            Repository Pattern, Unit of Work, and
+                            Swagger/OpenAPI documentation.
+
+                        </p>
+
+                    </div>
+
+
+
+                    <!-- Clinic -->
+
+                    <div class="proj">
+
+                        <h3>
+                            Clinic Management System
+                        </h3>
+
+                        <p class="muted">
+
+                            C# Windows Forms application developed for
+                            managing clinic operations and database-driven
+                            workflows. Built using object-oriented programming
+                            and SQL Server.
+
+                        </p>
+
+                    </div>
+
+
+
+                    <!-- DVLD -->
+
+                    <div class="proj">
+
+                        <h3>
+                            DVLD Management System
+                        </h3>
+
+                        <p class="muted">
+
+                            C# Windows Forms management system focused on
+                            handling people, applications, licenses, and
+                            related records. Uses SQL Server for persistent
+                            data management.
+
+                        </p>
+
+                    </div>
+
+
+
+                    <!-- Quiz Math -->
+
+                    <div class="proj">
+
+                        <h3>
+                            Quiz Math
+                        </h3>
+
+                        <p class="muted">
+
+                            A programming project focused on building
+                            interactive mathematical quiz functionality
+                            using C#.
+
+                        </p>
+
+                    </div>
+
+
+
+                    <!-- Rock Paper Scissors -->
+
+                    <div class="proj">
+
+                        <h3>
+                            Rock Paper Scissors
+                        </h3>
+
+                        <p class="muted">
+
+                            A simple game project demonstrating programming
+                            logic, user interaction, and conditional game
+                            mechanics.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+
+
+            <!-- ========================================================
+                 EDUCATION
+            ========================================================= -->
+
+            <article
+                id="education"
+                class="section card"
+            >
+
+                <h2>
+                    Education
+                </h2>
+
+
+                <div class="edu-list">
+
+
+                    <div class="edu-item">
+
+                        <div class="edu-header">
+
+                            <h3 class="edu-degree">
+                                High School Diploma
+                            </h3>
+
+                            <span class="edu-years">
+                                6 years
+                            </span>
+
+                        </div>
+
+
+                        <div class="edu-institution">
+                            HighSchool
+                        </div>
+
+
+                        <p class="edu-highlights muted">
+
+                            Developing strong software engineering skills
+                            and specializing in C#/.NET backend development.
+
+                        </p>
+
+                    </div>
+
+
+
+                    <div class="edu-item">
+
+                        <div class="edu-header">
+
+                            <h3 class="edu-degree">
+                                .NET / Backend Development
+                            </h3>
+
+                            <span class="edu-years">
+                                Ongoing
+                            </span>
+
+                        </div>
+
+
+                        <div class="edu-institution">
+                            Self-Directed Technical Training
+                        </div>
+
+
+                        <p class="edu-highlights muted">
+
+                            Advanced study and practical development with
+                            C#, .NET 8, ASP.NET Core Web API, Entity Framework
+                            Core, SQL Server, REST APIs, authentication,
+                            Clean Architecture, SOLID, and software design
+                            patterns.
+
+                        </p>
+
+                    </div>
+
+
+                </div>
+
+            </article>
+
+        </section>
+
+    </div>
+
+</main>
+
+</body>
+
+</html>

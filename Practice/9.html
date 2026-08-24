@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Document</title>
+  <style>
+    
+    body {
+      background-color: blueviolet;
+    }
+
+    header {
+      color: hsl(100, 100%, 50%);  
+      font-weight: bold;         /* Bold text */
+      border: 0.1cm solid;
+    }
+
+    section {
+      background-color: aqua;
+    }
+
+    h2,h3,h4 {
+      background-color: hsla(10, 100%, 50%, 1);
+    }
+
+    th
+    {
+      background-color: hsla(10, 100%, 50%, 1);
+    }
+
+    td
+    {
+      background-color: hsla(10, 100%, 50%, 1);
+    }
+
+    input, textarea, button
+    {
+      background-color: beige;
+    }
+
+    p::first-line
+    {
+      background-color: blueviolet;
+    }
+
+    ul li:nth-child(odd)
+    {
+      background-color: aquamarine;
+    }
+
+     ul li:nth-child(even)
+    {
+      background-color: blue;
+    }
+  </style>
+</head>
+<body>
+    <header>
+    <h1>Welcome to CSS Background-Color Examples!</h1>
+  </header>
+
+  <section>
+    <h2>Text Elements</h2>
+    <p>
+      This paragraph demonstrates the use of background-color with a yellow hue. Notice how the first line has a light green background due to the pseudo-element styling.
+        <br>
+      This is the second line in the paragraph.
+    </p>
+    <p>
+      Here is another paragraph with the same styling.
+      <br>
+      This is the second line in the paragraph.
+    </p>
+    <span>This span element is styled with a pink background.</span>
+  </section>
+
+  <section>
+    <h2>Lists</h2>
+    <ul>
+      <li>List Item One</li>
+      <li>List Item Two</li>
+      <li>List Item Three</li>
+      <li>List Item Four</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Tables</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Header 1</th>
+          <th>Header 2</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Cell 1</td>
+          <td>Cell 2</td>
+        </tr>
+        <tr>
+          <td>Cell 3</td>
+          <td>Cell 4</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>Form Elements</h2>
+    <form>
+      <label for="name">Name:</label><br>
+      <input type="text" id="name" placeholder="Enter your name"><br>
+      <label for="message">Message:</label><br>
+      <textarea id="message" placeholder="Enter your message"></textarea><br>
+      <button type="submit">Submit</button>
+    </form>
+  </section>
+
+  <section>
+    <h2>Links</h2>
+    <p>
+      Check out this link:
+      <a href="https://example.com" target="_blank">Visit Example.com</a>
+    </p>
+  </section>
+
+  <!-- 
+    Explanation:
+    - The <body> uses a light gray background, providing a neutral canvas.
+    - The <header> has a solid green background with white text for emphasis.
+    - Each <section> is used to group related elements, each with its own background color and styling.
+    - Headings (h1, h2) and paragraphs (p) demonstrate how background-color can be applied to text elements.
+    - The list shows alternating background colors to visually distinguish items.
+    - The table shows separate background colors for headers and cells.
+    - Form elements (input, textarea, button) and links are also styled with background colors.
+    - A pseudo-element is used to add a background color to the first line of paragraphs.
+    
+    This example demonstrates the versatility of the background-color property across various HTML elements.
+  -->
+  
+</body>
+</html>

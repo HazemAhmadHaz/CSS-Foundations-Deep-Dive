@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Modern Resume – Split Sidebar</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <canvas id="cursorRope"></canvas>
+
+<div class="background-shapes" aria-hidden="true">
+
+    <!-- DOTS -->
+    <div class="dots">
+        <span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span>
+    </div>
+
+    <!-- CIRCLES -->
+    <div class="circles">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+
+    <!-- SQUARES -->
+    <div class="squares">
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+
+    <!-- LINES -->
+    <div class="lines">
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+
+</div>
+
+  <main class="wrap">
+    <div class="grid">
+
+      <!-- ========================= SIDEBAR ========================= -->
+
+      <aside class="sidebar" aria-label="Sidebar">
+
+        <div class="side-head">
+
+          <!-- Avatar -->
+          <div class="avatar" role="img" aria-label="Profile photo">
+            <img
+              src="images/HazemAhmadProfilePicture.jpg"
+              alt="Your Name portrait"
+              loading="lazy"
+            />
+          </div>
+
+          <!-- Name & headline -->
+          <div>
+            <h2 class="name">
+              <span>YOUR NAME</span>
+            </h2>
+
+            <p class="role">
+              <span>Front-End Developer • UI Engineer</span>
+            </p>
+          </div>
+
+        </div>
+
+
+        <!-- ========================= THEME TOGGLE ========================= -->
+
+        <div class="toggle-row">
+
+          <input type="checkbox" id="themeSwitch" />
+
+          <label
+            class="switch"
+            for="themeSwitch"
+            aria-label="Toggle dark or light theme">
+          </label>
+
+          <span class="toggle-label">
+            Mode
+          </span>
+
+        </div>
+
+        <!-- ========================= SIDEBAR CONTENT ========================= -->
+
+        <div class="side-body">
+
+
+          <!-- ========================= CONTACT ========================= -->
+
+          <div class="side-card">
+
+            <strong>
+              <span>Contact</span>
+            </strong>
+
+            <div class="links" aria-label="Contact information">
+
+              <a
+                href="mailto:you@example.com"
+                aria-label="Email">
+
+                <svg
+                  class="icon"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true">
+
+                  <path
+                    fill="currentColor"
+                    d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm0 4-8 5L4 8V6l8 5 8-5Z"/>
+
+                </svg>
+
+                <span>you@example.com</span>
+
+              </a>
+
+
+              <span>
+
+                <svg
+                  class="icon"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true">
+
+                  <path
+                    fill="currentColor"
+                    d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.24 11.7 11.7 0 0 0 3.7.6 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 8a1 1 0 0 1 1-1h3.4a1 1 0 0 1 1 1 11.7 11.7 0 0 0 .6 3.7 1 1 0 0 1-.24 1Z"/>
+
+                </svg>
+
+                <span>+962 7X XXX XXXX</span>
+
+              </span>
+
+
+              <span>
+
+                <svg
+                  class="icon"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true">
+
+                  <path
+                    fill="currentColor"
+                    d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7Zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5Z"/>
+
+                </svg>
+
+                <span>Amman - Jordan</span>
+
+              </span>
+
+
+              <a
+                href="https://your-portfolio.example"
+                target="_blank"
+                rel="noopener"
+                aria-label="Website">
+
+                <svg
+                  class="icon"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true">
+
+                  <path
+                    fill="currentColor"
+                    d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2Zm1 17.9V18h-2v1.9A8 8 0 0 1 4.1 13H6v-2H4.1A8 8 0 0 1 11 4.1V6h2V4.1A8 8 0 0 1 19.9 11H18v2h1.9A8 8 0 0 1 13 19.9Z"/>
+
+                </svg>
+
+                <span>your-portfolio.example</span>
+
+              </a>
+
+
+              <a
+                href="https://www.linkedin.com/in/your-profile"
+                target="_blank"
+                rel="noopener"
+                aria-label="LinkedIn">
+
+                <svg
+                  class="icon"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true">
+
+                  <path
+                    fill="currentColor"
+                    d="M4.98 3.5C4.98 4.88 3.86 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.5 8h4V23h-4V8zm7 0h3.8v2.05h.05c.53-1 1.83-2.05 3.76-2.05 4.02 0 4.77 2.64 4.77 6.08V23h-4v-6.67c0-1.59-.03-3.63-2.21-3.63-2.21 0-2.55 1.73-2.55 3.52V23h-4V8z"/>
+
+                </svg>
+
+                <span>linkedin.com/in/your-profile</span>
+
+              </a>
+
+
+              <a
+                href="https://github.com/your-username"
+                target="_blank"
+                rel="noopener"
+                aria-label="GitHub">
+
+                <svg
+                  class="icon"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true">
+
+                  <path
+                    fill="currentColor"
+                    d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.9 1.3 3.6 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.9 0-1.3.5-2.4 1.2-3.3-.1-.3-.5-1.6.1-3.3 0 0 1-.3 3.4 1.2a11.6 11.6 0 0 1 6.2 0c2.4-1.5 3.4-1.2 3.4-1.2.6 1.7.2 3 .1 3.3.8.9 1.2 2 1.2 3.3 0 4.6-2.7 5.6-5.3 5.9.4.4.7 1 .7 2v2.9c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/>
+
+                </svg>
+
+                <span>github.com/your-username</span>
+
+              </a>
+
+            </div>
+          </div>
+
+
+          <!-- ========================= LANGUAGES ========================= -->
+
+          <div class="side-card">
+
+            <strong>
+              <span>Languages</span>
+            </strong>
+
+            <br><br>
+
+            <span class="badge">
+              Arabic (Native)
+            </span>
+
+            <span class="badge">
+              English (Professional)
+            </span>
+
+          </div>
+
+
+          <!-- ========================= TOP SKILLS ========================= -->
+
+          <div class="side-card">
+
+            <strong>
+              <span>Top Skills</span>
+            </strong>
+
+            <div style="margin-top:8px">
+
+              <span class="badge">Semantic HTML</span>
+              <span class="badge">Modern CSS</span>
+              <span class="badge">Accessibility</span>
+              <span class="badge">Git & GitHub</span>
+              <span class="badge">Figma</span>
+              <span class="badge">C#</span>
+              <span class="badge">SQL Server</span>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </aside>
+
+
+      <!-- ========================== MAIN COLUMN ========================== -->
+
+      <section class="main" aria-label="Main content">
+
+
+        <!-- ========================= HERO ========================= -->
+
+        <header
+          class="hero"
+          aria-labelledby="hero-title">
+
+          <h1 id="hero-title">
+            <span>Resume</span>
+          </h1>
+
+          <p>
+            <span>
+              Impact-driven front-end developer specializing in accessible, fast UIs.
+            </span>
+          </p>
+
+        </header>
+
+
+        <!-- ========================= HIGHLIGHTS ========================= -->
+
+        <div class="cards" aria-label="Highlights">
+
+          <article class="cardy">
+
+            <h3>
+              <span>Highlights</span>
+            </h3>
+
+            <ul class="clean">
+
+              <li>
+                <span>Shipped 20+ responsive sites</span>
+              </li>
+
+              <li>
+                <span>Perf budgets & Lighthouse 95+</span>
+              </li>
+
+              <li>
+                <span>Mentored 5 juniors</span>
+              </li>
+
+            </ul>
+
+          </article>
+
+
+          <article class="cardy">
+
+            <h3>
+              <span>Tooling</span>
+            </h3>
+
+            <p>
+              <span>
+                Vite, ESLint, Prettier, Playwright basics, Storybook.
+              </span>
+            </p>
+
+          </article>
+
+
+          <article class="cardy">
+
+            <h3>
+              <span>Focus</span>
+            </h3>
+
+            <p>
+              <span>
+                Design systems, design tokens, CSS architecture, a11y.
+              </span>
+            </p>
+
+          </article>
+
+        </div>
+
+
+        <!-- ========================= EXPERIENCE ========================= -->
+
+        <section
+          class="timeline"
+          aria-labelledby="exp-title">
+
+          <h2 id="exp-title">
+            <span>Experience</span>
+          </h2>
+
+
+          <div class="tl-item">
+
+            <div>
+
+              <div class="tl-role">
+                <span>Senior Front-End Developer</span>
+              </div>
+
+              <div class="tl-where">
+                <span>Tech Co • Amman</span>
+              </div>
+
+              <ul class="tl-list">
+
+                <li>
+                  <span>
+                    Built component library; reduced CSS by 30% using tokens.
+                  </span>
+                </li>
+
+                <li>
+                  <span>
+                    Led accessibility drive to AA; created lint rules & docs.
+                  </span>
+                </li>
+
+              </ul>
+
+            </div>
+
+            <div class="tl-when">
+              <span>2023 — Present</span>
+            </div>
+
+          </div>
+
+
+          <div class="tl-item">
+
+            <div>
+
+              <div class="tl-role">
+                <span>Web Designer</span>
+              </div>
+
+              <div class="tl-where">
+                <span>Creative Studio • Remote</span>
+              </div>
+
+              <ul class="tl-list">
+
+                <li>
+                  <span>
+                    Prototyped 12 marketing sites; built a mini design system.
+                  </span>
+                </li>
+
+                <li>
+                  <span>
+                    Handed off clean, semantic HTML/CSS to dev teams.
+                  </span>
+                </li>
+
+              </ul>
+
+            </div>
+
+            <div class="tl-when">
+              <span>2020 — 2023</span>
+            </div>
+
+          </div>
+
+        </section>
+
+
+        <!-- ========================= PROJECTS ========================= -->
+
+        <section
+          class="timeline"
+          aria-labelledby="proj-title">
+
+          <h2 id="proj-title">
+            <span>Selected Projects</span>
+          </h2>
+
+
+          <div class="tl-item">
+
+            <div>
+
+              <div class="tl-role">
+                <span>Portfolio Website</span>
+              </div>
+
+              <div class="tl-where">
+                <span>Personal</span>
+              </div>
+
+              <ul class="tl-list">
+
+                <li>
+                  <span>
+                    Static site scoring 95+ on Lighthouse Performance.
+                  </span>
+                </li>
+
+                <li>
+                  <span>
+                    CI/CD previews on each PR; automated checks.
+                  </span>
+                </li>
+
+              </ul>
+
+            </div>
+
+            <div class="tl-when">
+              <span>2024</span>
+            </div>
+
+          </div>
+
+
+          <div class="tl-item">
+
+            <div>
+
+              <div class="tl-role">
+                <span>Design System Demo</span>
+              </div>
+
+              <div class="tl-where">
+                <span>Open Source</span>
+              </div>
+
+              <ul class="tl-list">
+
+                <li>
+                  <span>
+                    Token-based theming via CSS custom properties.
+                  </span>
+                </li>
+
+                <li>
+                  <span>
+                    Documented components; onboarded team in a week.
+                  </span>
+                </li>
+
+              </ul>
+
+            </div>
+
+            <div class="tl-when">
+              <span>2023</span>
+            </div>
+
+          </div>
+
+        </section>
+
+
+        <!-- ========================= EDUCATION ========================= -->
+
+        <div
+          class="cards"
+          aria-label="Education & Certifications">
+
+
+          <article class="cardy">
+
+            <h3>
+              <span>Education</span>
+            </h3>
+
+            <p>
+              <strong>
+                <span>B.Sc. Computer Science</span>
+              </strong>
+
+              <br>
+
+              <span>
+                University Name • 2016 — 2020
+              </span>
+            </p>
+
+            <ul class="clean">
+
+              <li>
+                <span>Graduated with Honors</span>
+              </li>
+
+              <li>
+                <span>Key courses: HCI, Data Structures</span>
+              </li>
+
+            </ul>
+
+          </article>
+
+
+          <article class="cardy">
+
+            <h3>
+              <span>Certifications</span>
+            </h3>
+
+            <ul class="clean">
+
+              <li>
+                <span>
+                  Responsive Web Design — freeCodeCamp (2023)
+                </span>
+              </li>
+
+            </ul>
+
+          </article>
+
+
+          <article class="cardy">
+
+            <h3>
+              <span>Volunteer</span>
+            </h3>
+
+            <p>
+              <span>
+                Mentor, Local Coding Club (2022—Present).
+                Weekly beginner sessions.
+              </span>
+            </p>
+
+          </article>
+
+        </div>
+
+      </section>
+
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>30 CSS Textboxes – Effects Gallery (No JS)</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!--
+================================================================
+  Particles EFFECTS
+================================================================ 
+-->
+  <canvas id="particleNetwork"></canvas>
+
+<!-- ================================================================
+     GLOWING CURSOR ROPE
+================================================================ -->
+
+  <div class="goo-cursor">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+    <div class="blob blob-4"></div>
+    <div class="blob blob-5"></div>
+  </div>
+  
+<!-- ===============================================================  -->
+  <header class="header">
+    <h1>30 CSS Textbox Styles – No JavaScript</h1>
+    <p>Each input below uses a unique class <span class="badge">.tb‑N</span> (N = 1…30). Focus a field to preview its ring/animation.</p>
+  </header>
+
+  <main class="wrapper">
+    <section class="grid" aria-label="Textboxes gallery">
+
+      <!-- Row template: label + input.tb.tb-N with placeholder showing the name -->
+      <div class="row">
+        <div class="label">1) Solid Brand Border</div>
+        <input class="tb tb-1" type="text" placeholder="tb-1 – Solid Brand Border" />
+      </div>
+
+      <div class="row">
+        <div class="label">2) Gradient Border</div>
+        <input class="tb tb-2" type="text" placeholder="tb-2 – Gradient Border" />
+      </div>
+
+      <div class="row">
+        <div class="label">3) Underline Only</div>
+        <input class="tb tb-3" type="text" placeholder="tb-3 – Underline Only" />
+      </div>
+
+      <div class="row">
+        <div class="label">4) Inset Soft</div>
+        <input class="tb tb-4" type="text" placeholder="tb-4 – Inset Soft" />
+      </div>
+
+      <div class="row">
+        <div class="label">5) Pill Shape</div>
+        <input class="tb tb-5" type="text" placeholder="tb-5 – Pill Shape" />
+      </div>
+
+      <div class="row">
+        <div class="label">6) Notched Corners</div>
+        <input class="tb tb-6" type="text" placeholder="tb-6 – Notched Corners" />
+      </div>
+
+      <div class="row">
+        <div class="label">7) Inner Glow</div>
+        <input class="tb tb-7" type="text" placeholder="tb-7 – Inner Glow" />
+      </div>
+
+      <div class="row">
+        <div class="label">8) Neon Outline</div>
+        <input class="tb tb-8" type="text" placeholder="tb-8 – Neon Outline" />
+      </div>
+
+      <div class="row">
+        <div class="label">9) Glassmorphism</div>
+        <input class="tb tb-9" type="text" placeholder="tb-9 – Glassmorphism" />
+      </div>
+
+      <div class="row">
+        <div class="label">10) Soft Gradient Fill</div>
+        <input class="tb tb-10" type="text" placeholder="tb-10 – Soft Gradient Fill" />
+      </div>
+
+      <div class="row">
+        <div class="label">11) Embossed Bevel</div>
+        <input class="tb tb-11" type="text" placeholder="tb-11 – Embossed Bevel" />
+      </div>
+
+      <div class="row">
+        <div class="label">12) Conic Halo Focus</div>
+        <input class="tb tb-12" type="text" placeholder="tb-12 – Conic Halo Focus" />
+      </div>
+
+      <div class="row">
+        <div class="label">13) Dashed Border</div>
+        <input class="tb tb-13" type="text" placeholder="tb-13 – Dashed Border" />
+      </div>
+
+      <div class="row">
+        <div class="label">14) Double Border</div>
+        <input class="tb tb-14" type="text" placeholder="tb-14 – Double Border" />
+      </div>
+
+      <div class="row">
+        <div class="label">15) Hover Lift</div>
+        <input class="tb tb-15" type="text" placeholder="tb-15 – Hover Lift" />
+      </div>
+
+      <div class="row">
+        <div class="label">16) Icon (Left)</div>
+        <input class="tb tb-16" type="text" placeholder="tb-16 – Icon (Left)" />
+      </div>
+
+      <div class="row">
+        <div class="label">17) Success Theme</div>
+        <input class="tb tb-17" type="text" placeholder="tb-17 – Success Theme" />
+      </div>
+
+      <div class="row">
+        <div class="label">18) Warning Theme</div>
+        <input class="tb tb-18" type="text" placeholder="tb-18 – Warning Theme" />
+      </div>
+
+      <div class="row">
+        <div class="label">19) Danger Theme</div>
+        <input class="tb tb-19" type="text" placeholder="tb-19 – Danger Theme" />
+      </div>
+
+      <div class="row">
+        <div class="label">20) Rainbow Underline</div>
+        <input class="tb tb-20" type="text" placeholder="tb-20 – Rainbow Underline" />
+      </div>
+
+      <div class="row">
+        <div class="label">21) Striped Fill</div>
+        <input class="tb tb-21" type="text" placeholder="tb-21 – Striped Fill" />
+      </div>
+
+      <div class="row">
+        <div class="label">22) Minimal Ghost</div>
+        <input class="tb tb-22" type="text" placeholder="tb-22 – Minimal Ghost" />
+      </div>
+
+      <div class="row">
+        <div class="label">23) Thick Rounded Border</div>
+        <input class="tb tb-23" type="text" placeholder="tb-23 – Thick Rounded Border" />
+      </div>
+
+      <div class="row">
+        <div class="label">24) Shine Sweep</div>
+        <input class="tb tb-24" type="text" placeholder="tb-24 – Shine Sweep" />
+      </div>
+
+      <div class="row">
+        <div class="label">25) Inset Cut</div>
+        <input class="tb tb-25" type="text" placeholder="tb-25 – Inset Cut" />
+      </div>
+
+      <div class="row">
+        <div class="label">26) Focus Ring Only</div>
+        <input class="tb tb-26" type="text" placeholder="tb-26 – Focus Ring Only" />
+      </div>
+
+      <div class="row">
+        <div class="label">27) Strong Frosted</div>
+        <input class="tb tb-27" type="text" placeholder="tb-27 – Strong Frosted" />
+      </div>
+
+      <div class="row">
+        <div class="label">28) Text Gradient</div>
+        <input class="tb tb-28" type="text" placeholder="tb-28 – Text Gradient" />
+      </div>
+
+      <div class="row">
+        <div class="label">29) Edge Glow</div>
+        <input class="tb tb-29" type="text" placeholder="tb-29 – Edge Glow" />
+      </div>
+
+      <div class="row">
+        <div class="label">30) Capsule Label Border</div>
+        <input class="tb tb-30" type="text" placeholder="tb-30 – Capsule Label Border" />
+      </div>
+
+    </section>
+  </main>
+    <script src="script.js"></script>
+</body>
+</html>

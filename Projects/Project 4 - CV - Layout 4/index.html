@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hazem Ahmad – .NET Software Engineer</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+
+  <!-- ================================================================
+  PARTICLE EFFECTS
+  ================================================================ -->
+
+  <canvas id="particleNetwork"></canvas>
+  <div id="ambientGlow"></div>
+
+  <!-- ================================================================
+  GLOWING CURSOR ROPE
+  ================================================================ -->
+
+  <canvas id="cursorRope" aria-hidden="true"></canvas>
+
+  <!-- ================================================================
+  MAIN
+  ================================================================ -->
+
+  <main class="wrap">
+
+    <!-- =============================== COVER SIDEBAR =============================== -->
+
+    <aside class="cover" aria-label="Cover">
+
+      <!-- Profile -->
+      <div class="me">
+        <div class="avatar" role="img" aria-label="Hazem Ahmad profile photo">
+          <img
+            src="images/HazemAhmadProfilePicture.jpg"
+            alt="Hazem Ahmad portrait"
+            loading="lazy"
+          />
+        </div>
+
+        <div>
+          <h1 class="name">Hazem Ahmad</h1>
+          <p class="role">.NET Software Engineer</p>
+        </div>
+      </div>
+
+      <!-- Navigation -->
+      <nav class="nav" aria-label="Section navigation">
+
+        <!-- Theme Toggle -->
+        <button
+          id="themeToggle"
+          class="theme-toggle"
+          type="button"
+          aria-label="Switch to dark mode"
+          aria-pressed="false">
+
+          <span class="theme-icon">🌗</span>
+          <span class="theme-text">Theme</span>
+
+          <span class="toggle-track">
+            <span class="toggle-thumb">
+
+              <!-- Sun -->
+              <svg
+                class="sun-icon"
+                viewBox="0 0 24 24"
+                aria-hidden="true">
+                <path
+                  fill="currentColor"
+                  d="M12 4a1 1 0 0 1 1 1v2a1 1 0 1 1-2 0V5a1 1 0 0 1 1-1Zm0 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm8-5a1 1 0 0 1 1 1h2a1 1 0 1 0 0-2h-2a1 1 0 0 1-1 1ZM3 12a1 1 0 0 1-1 1H0a1 1 0 0 1 0-2h2a1 1 0 0 1 1 1Zm15.66 6.66a1 1 0 0 1 1.41 0l1.42 1.42a1 1 0 0 1-1.42 1.41l-1.41-1.41a1 1 0 0 1 0-1.42ZM4.93 4.93a1 1 0 0 1 1.41 0L7.76 6.34a1 1 0 0 1-1.42 1.42L4.93 6.34a1 1 0 0 1 0-1.41Zm0 14.14a1 1 0 0 1 1.41 0l1.41 1.41a1 1 0 0 1-1.41 1.41l-1.41-1.41a1 1 0 0 1 0-1.41ZM19.07 4.93a1 1 0 0 1 1.41 0 1 1 0 0 1 0 1.41l-1.41 1.41a1 1 0 0 1-1.41-1.41l1.41-1.41Z"
+                />
+              </svg>
+
+              <!-- Moon -->
+              <svg
+                class="moon-icon"
+                viewBox="0 0 24 24"
+                aria-hidden="true">
+                <path
+                  fill="currentColor"
+                  d="M21 15.5A9 9 0 0 1 8.5 3a9 9 0 1 0 12.5 12.5Z"
+                />
+              </svg>
+
+            </span>
+          </span>
+        </button>
+
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#education">Education</a>
+
+      </nav>
+
+      <!-- Social / Contact -->
+      <div class="social" aria-label="Quick links">
+        <a href="mailto:your-email@example.com">Email</a>
+        <a
+          href="https://github.com/HazemAhmadHaz"
+          target="_blank"
+          rel="noopener">
+          GitHub
+        </a>
+        <a
+          href="https://www.linkedin.com/"
+          target="_blank"
+          rel="noopener">
+          LinkedIn
+        </a>
+      </div>
+
+    </aside>
+
+
+    <!-- ================================ CONTENT ================================= -->
+
+    <section class="content" aria-label="Main content">
+
+      <!-- ================================ ABOUT ================================= -->
+
+      <section
+        id="about"
+        class="section"
+        aria-labelledby="about-title">
+
+        <h2 id="about-title">About</h2>
+
+        <p class="lead">
+          .NET Software Engineer focused on building clean, maintainable,
+          and scalable backend applications with C#, ASP.NET Core, Entity
+          Framework Core, and SQL Server. Experienced with RESTful APIs,
+          JWT authentication, Clean Architecture, SOLID principles,
+          Repository and Unit of Work patterns.
+        </p>
+
+        <div class="chips" style="margin-top:10px">
+          <span class="chip">.NET 8</span>
+          <span class="chip">C#</span>
+          <span class="chip">ASP.NET Core</span>
+          <span class="chip">SQL Server</span>
+          <span class="chip">REST APIs</span>
+          <span class="chip">Clean Architecture</span>
+        </div>
+
+      </section>
+
+
+      <!-- ================================ SKILLS ================================= -->
+
+      <section
+        id="skills"
+        class="section"
+        aria-labelledby="skills-title">
+
+        <h2 id="skills-title">Skills</h2>
+
+        <p class="muted">
+          Technologies, tools, and development practices I work with.
+        </p>
+
+        <div class="chips" style="margin-top:10px">
+
+          <span class="chip">C#</span>
+          <span class="chip">C++</span>
+          <span class="chip">.NET 8</span>
+          <span class="chip">ASP.NET Core</span>
+          <span class="chip">Web API</span>
+          <span class="chip">LINQ</span>
+          <span class="chip">Entity Framework Core</span>
+          <span class="chip">SQL Server</span>
+          <span class="chip">JWT</span>
+          <span class="chip">RESTful APIs</span>
+          <span class="chip">Clean Architecture</span>
+          <span class="chip">SOLID</span>
+          <span class="chip">Repository Pattern</span>
+          <span class="chip">Unit of Work</span>
+          <span class="chip">Dependency Injection</span>
+          <span class="chip">DTO Pattern</span>
+          <span class="chip">Git</span>
+          <span class="chip">GitHub</span>
+          <span class="chip">Swagger / OpenAPI</span>
+          <span class="chip">Postman</span>
+          <span class="chip">WinForms</span>
+
+        </div>
+
+      </section>
+
+
+      <!-- ================================ EXPERIENCE ================================= -->
+
+      <section
+        id="experience"
+        class="section"
+        aria-labelledby="exp-title">
+
+        <h2 id="exp-title">Experience</h2>
+
+        <div class="timeline">
+
+          <div class="tl-item">
+
+            <div class="tl-role">
+              Software Development Projects
+            </div>
+
+            <div class="tl-meta">
+              Independent Development • 2024 — Present
+            </div>
+
+            <ul class="muted">
+              <li>
+                Designed and developed desktop and backend applications
+                using C#, .NET, WinForms, ASP.NET Core, and SQL Server.
+              </li>
+
+              <li>
+                Applied Clean Architecture, SOLID principles,
+                Repository Pattern, Unit of Work, DTOs, and Dependency Injection.
+              </li>
+
+              <li>
+                Built RESTful APIs with authentication, validation,
+                logging, Swagger/OpenAPI, and Entity Framework Core.
+              </li>
+            </ul>
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <!-- ================================ PROJECTS ================================= -->
+
+      <section
+        id="projects"
+        class="section"
+        aria-labelledby="proj-title">
+
+        <h2 id="proj-title">Selected Projects</h2>
+
+        <div class="projects">
+
+          <!-- Training Center -->
+          <a
+            class="proj"
+            href="#"
+            aria-label="Training Center Management System">
+
+            <h3>Training Center Management System</h3>
+
+            <p class="muted">
+              ASP.NET Core Web API built with .NET 8, Entity Framework Core,
+              SQL Server, JWT authentication, Clean Architecture,
+              Repository and Unit of Work patterns.
+            </p>
+
+          </a>
+
+
+          <!-- Clinic -->
+          <a
+            class="proj"
+            href="#"
+            aria-label="Clinic Management System">
+
+            <h3>Clinic Management System</h3>
+
+            <p class="muted">
+              C# WinForms application for managing clinic operations,
+              patients, appointments, and related data using SQL Server.
+            </p>
+
+          </a>
+
+
+          <!-- DVLD -->
+          <a
+            class="proj"
+            href="#"
+            aria-label="DVLD Management System">
+
+            <h3>DVLD Management System</h3>
+
+            <p class="muted">
+              C# WinForms application for managing driving license
+              services, applications, people, licenses, and related
+              administrative workflows.
+            </p>
+
+          </a>
+
+        </div>
+
+      </section>
+
+
+      <!-- ================================ EDUCATION ================================= -->
+
+      <section
+        id="education"
+        class="section"
+        aria-labelledby="edu-title">
+
+        <h2 id="edu-title">Education</h2>
+
+        <div class="edu-list">
+
+          <div class="edu-item">
+
+            <div class="edu-header">
+
+              <h3 class="edu-degree">
+                Medical Student
+              </h3>
+
+              <span class="edu-years">
+                4th Stage
+              </span>
+
+            </div>
+
+            <div class="edu-institution">
+              Medical College
+            </div>
+
+            <ul class="muted">
+              <li>
+                Currently studying medicine while developing
+                software engineering skills independently.
+              </li>
+
+              <li>
+                Focused on C#, .NET, backend development,
+                databases, and modern web technologies.
+              </li>
+            </ul>
+
+          </div>
+
+        </div>
+
+      </section>
+
+    </section>
+
+  </main>
+
+</body>
+</html>
